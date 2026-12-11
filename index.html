@@ -1,0 +1,1458 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islam Academy</title>
+<style>
+:root{
+ --bg:#101914;--sidebar:#142119;--panel:#20372a;--panel2:#192d21;
+ --gold:#d8b66a;--text:#eee9dc;--muted:#a9b3a8;--border:#35483a;
+ --green:#304938;--green2:#405b43;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:23px 30px;background:linear-gradient(120deg,#17271f,#263d2d);border-bottom:1px solid #526348}
+header h1{margin:0;color:var(--gold);font-size:27px}
+header p{margin:7px 0 0;color:var(--muted)}
+.app{display:flex;min-height:calc(100vh - 90px)}
+aside{width:235px;flex-shrink:0;background:var(--sidebar);padding:20px 12px;border-right:1px solid var(--border)}
+nav button{display:block;width:100%;text-align:left;background:transparent;color:var(--text);border:0;padding:13px;border-radius:7px;margin-bottom:5px;cursor:pointer;font-size:14px}
+nav button:hover,nav button.active{background:var(--green);color:var(--gold)}
+main{flex:1;padding:28px;max-width:1300px;min-width:0}
+.page{display:none}.page.active{display:block}
+h2{color:var(--gold);margin-top:0}
+h3{color:var(--gold)}
+p{line-height:1.75}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+.card,.course{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:19px;margin:14px 0}
+.course{cursor:pointer;transition:.15s}
+.course:hover{border-color:var(--gold);transform:translateY(-1px)}
+button{font-family:inherit}
+.action,.lesson-button{background:var(--green);color:var(--gold);border:1px solid #60734e;padding:10px 14px;border-radius:7px;cursor:pointer;margin:5px 5px 5px 0}
+.action:hover,.lesson-button:hover{background:var(--green2)}
+.dashboard-hero{background:linear-gradient(120deg,#263f2e,#17271f);border:1px solid #62724e;border-radius:15px;padding:29px;margin:15px 0 22px}
+.dashboard-hero h2{font-size:27px;margin:12px 0 8px}
+.dashboard-hero p{max-width:700px;color:#d0d5c9}
+.tag{display:inline-block;background:#304938;color:var(--gold);padding:5px 9px;border-radius:5px;font-size:11px;margin:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{background:linear-gradient(145deg,#20372a,#1b3024);border:1px solid var(--border);border-radius:12px;padding:18px;min-height:130px}
+.tile h3{margin:0 0 8px;font-size:16px}
+.tile p{margin:0;color:var(--muted);font-size:13px}
+.columns{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}
+.columns .card{margin:0}
+.progress{height:12px;background:#35483a;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:var(--gold);width:0;transition:.3s}
+.progress-meta{display:flex;justify-content:space-between;margin-bottom:9px;color:var(--muted);font-size:13px}
+.lesson-header{padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.lesson-section{padding:16px 0;border-bottom:1px solid var(--border)}
+.lesson-section:last-child{border:0}
+.verse{background:var(--panel2);border-left:3px solid var(--gold);padding:16px;margin:14px 0;border-radius:7px}
+.arabic{direction:rtl;text-align:right;font-size:25px;line-height:2;color:#f0dfb5}
+.source{font-size:12px;color:var(--muted)}
+.source a,.taf-link{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.quiz-question{background:var(--panel2);padding:16px;border-radius:9px;margin:14px 0}
+.quiz-question button{display:block;width:100%;text-align:left;margin:7px 0}
+.feedback{color:var(--gold);font-size:13px}
+.lesson-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lesson-item{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:13px;cursor:pointer}
+.lesson-item:hover{border-color:var(--gold)}
+.lesson-item strong{display:block;margin-bottom:6px}
+.lesson-item span{font-size:12px;color:var(--muted)}
+.done{color:#a7d6a0}
+.search{width:100%;padding:12px;background:#17271f;color:var(--text);border:1px solid var(--border);border-radius:8px;margin:10px 0 18px}
+/* Quran-Lesebereich */
+.quran-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px}
+.quran-sidebar{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:16px}
+.quran-reader{min-width:0}
+.quran-select{width:100%;padding:12px;background:#17271f;color:var(--text);border:1px solid var(--border);border-radius:7px;margin:8px 0}
+.quran-verse{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:20px;margin:14px 0}
+.quran-verse.read{border-color:#81976b}
+.quran-arabic{direction:rtl;text-align:right;font-family:"Amiri","Traditional Arabic",serif;font-size:30px;line-height:2.1;color:#f0dfb5;margin:8px 0 18px}
+.quran-translit{font-size:15px;color:#c9d6bd;line-height:1.8;margin:12px 0}
+.quran-german{font-size:15px;line-height:1.9;margin:12px 0}
+.quran-number{color:var(--gold);font-size:13px;font-weight:bold}
+.quran-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.quran-status{font-size:12px;color:var(--muted)}
+.quran-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.quran-toolbar input{flex:1;min-width:150px}
+.quran-loading{padding:25px;text-align:center;color:var(--muted)}
+.quran-audio-card{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:14px;margin:14px 0}
+.quran-audio-card p{margin:6px 0 10px}
+.quran-audio-select{max-width:100%;padding:10px;background:#17271f;color:var(--text);border:1px solid var(--border);border-radius:7px;margin:8px 0}
+.quran-audio-player{display:block;width:100%;margin:12px 0}
+.quran-verse-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.quran-play-button{background:var(--green);color:var(--gold);border:1px solid #60734e;padding:8px 12px;border-radius:7px;cursor:pointer;font-weight:bold}
+.quran-play-button:hover{background:var(--green2)}
+.quran-play-button:disabled{opacity:.55;cursor:wait}
+
+@media(max-width:800px){.quran-layout{grid-template-columns:1fr}}
+.footer{margin-top:30px;padding:18px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .app{display:block}aside{width:100%;border-right:0;border-bottom:1px solid var(--border)}
+ nav{display:flex;flex-wrap:wrap}nav button{width:auto;padding:10px}
+ main{padding:17px}.grid,.lesson-list{grid-template-columns:1fr}
+ header{padding:19px}
+}
+.backbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:5px 0 9px}.backbar button:disabled{opacity:.35;cursor:default} textarea{resize:vertical;font:inherit}.tile{box-shadow:0 4px 16px #0002}.lesson-section{max-width:900px}.backbar{border-bottom:1px solid var(--border)}.dashboard-hero{box-shadow:0 8px 25px #0003}</style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#101914"></head>
+<body>
+<header>
+ <h1>Islam Academy</h1>
+ <p>Eine systematische Reise durch die islamischen Wissenschaften</p>
+</header>
+
+<div class="app">
+<aside>
+<nav id="navigation">
+ <button class="active" data-page="home" onclick="showPage('home',this)">⌂ Dashboard</button>
+ <button data-page="academy" onclick="showPage('academy',this)">✦ Lernakademie</button>
+<button data-page="quran" onclick="showPage('quran',this)">۞ Quranwissenschaften</button>
+<button data-page="quranReader" onclick="showPage('quranReader',this)">📖 Quran lesen</button> <button data-page="hadith" onclick="showPage('hadith',this)">▤ Hadith-Bibliothek</button>
+ <button data-page="quiz" onclick="showPage('quiz',this)">✓ Wissenstest</button>
+ <button data-page="sources" onclick="showPage('sources',this)">▧ Quellen</button>
+<button data-page="tools" onclick="showPage('tools',this)">✦ Mein Lernstudio</button><button data-page="dictionary" onclick="showPage('dictionary',this)">ع Fachwörterbuch</button><button data-page="hadithReader" onclick="showPage('hadithReader',this)">Hadith-Sammlungen</button></nav>
+</aside>
+
+<main><div class="backbar"><button id="academyBack" class="action" onclick="academyBack()">← Zurück</button></div>
+<section id="home" class="page active">
+ <div class="card"><h3>Mein Lernstudio</h3><p id="newStats"></p><button class="action" onclick="showPage('tools')">Bibliothek · Notizen · Prüfungen →</button></div><div class="dashboard-hero">
+  <span class="tag">DEIN WISSENSWEG</span>
+  <h2>Willkommen in der Islam Academy</h2>
+  <p>Erarbeite dir Schritt für Schritt fundiertes Wissen über den Islam. Lerne die Glaubensgrundlagen, beschäftige dich mit dem Quran und der Sunnah und vertiefe dein Verständnis der islamischen Wissenschaften.</p>
+  <button class="action" onclick="showPage('academy')">Mit dem Lernen beginnen →</button>
+ </div>
+ <div class="grid">
+  <div class="tile"><h3>☾ Aqida</h3><p>Die Glaubensgrundlagen, Tawhid, Iman und die Namen und Eigenschaften Allahs.</p></div>
+  <div class="tile"><h3>۞ Quran</h3><p>Offenbarung, Aufbau, Quranwissenschaften und Tafsir.</p></div>
+  <div class="tile"><h3>▤ Hadith</h3><p>Die Sunnah und die Grundlagen der Überlieferungswissenschaft.</p></div>
+  <div class="tile"><h3>⚖ Fiqh</h3><p>Reinheit, Gebet, Fasten und islamische Rechtslehre.</p></div>
+  <div class="tile"><h3>⌛ Sira</h3><p>Das Leben des Propheten Muhammad ﷺ und die frühe islamische Geschichte.</p></div>
+  <div class="tile"><h3>✧ Theologie</h3><p>Vertiefende Glaubensfragen und theologische Grundbegriffe.</p></div>
+ </div>
+ <div class="columns" style="margin-top:16px">
+  <div class="card">
+   <h3>Dein Lernfortschritt</h3>
+   <div class="progress-meta"><span id="progressText">0 Lektionen abgeschlossen</span><strong id="progressPercent">0 %</strong></div>
+   <div class="progress"><div id="progressBar"></div></div>
+   <p class="small" id="progressHint">Beginne mit deiner ersten Lektion. Dein Fortschritt wird auf diesem Gerät gespeichert.</p>
+   <button class="action" onclick="openLesson('aqida',0)">Erste Lektion öffnen</button>
+  </div>
+  <div class="card">
+   <h3>Unsere Lernprinzipien</h3>
+   <p>Die Plattform folgt einer sunnitischen Perspektive und berücksichtigt die atharitische Tradition. Im Fiqh liegt der Schwerpunkt auf der hanbalitischen Rechtsschule.</p>
+   <p class="small">Unterschiede innerhalb des sunnitischen Spektrums werden sachlich kenntlich gemacht.</p>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Quellenprinzip</h3>
+  <p>Quranverse werden mit ihrer Bedeutungsübersetzung und – wo geprüft – mit einer sinngemäßen Wiedergabe des Tafsir Ibn Kathir behandelt. Hadithe werden ausschließlich aus Sahih al-Bukhari und Sahih Muslim entnommen.</p>
+  <p class="small">Die Plattform ersetzt kein Studium bei qualifizierten Lehrern. Bei strittigen und komplexen Fragen werden unterschiedliche sunnitische Positionen kenntlich gemacht.</p>
+ </div>
+</section>
+
+
+<section id="tools" class="page">
+<h2>Mein Lernstudio</h2>
+<div class="card"><h3>Globale Lektionssuche</h3><input id="globalQuery" class="search" oninput="globalSearch()" placeholder="Begriff, Versnummer oder Hadith suchen"><div id="globalResults"></div></div>
+<div class="card"><h3>Studienbibliothek</h3><p class="small">Studienplan mit passenden Lektionen; keine vollständigen Buchtexte oder geprüften Sharḥ-Ausgaben.</p><div class="grid" id="libraryList"></div></div>
+<div class="card"><h3>Meine Favoriten und Notizen</h3><div id="savedItems"></div></div>
+<div class="card"><h3>Aqida-Karteikarten</h3><p id="flashCount" class="small"></p><h3 id="flashQuestion"></h3><p id="flashAnswer" hidden></p><button class="action" onclick="document.getElementById('flashAnswer').hidden=false">Antwort zeigen</button><button class="action" onclick="nextFlash()">Nächste Karte →</button></div>
+<div class="card"><h3>Aqida-Abschlussprüfung</h3><p>18 Fragen · bestanden ab 15 richtigen Antworten.</p><button class="action" onclick="startExam()">Prüfung starten</button><form id="examForm" onsubmit="finishExam(event)"></form><p id="examResult" role="status"></p><p>Ergebnisse: <span id="scoreHistory"></span></p></div>
+<div class="card"><h3>Datensicherung</h3><button class="action" onclick="exportLearning()">Lernstand exportieren</button><label class="action">Sicherung importieren <input type="file" accept=".json" onchange="importLearning(this)"></label></div>
+</section>
+<section id="dictionary" class="page"><h2>Arabisches Fachwörterbuch</h2><input class="search" id="dictSearch" oninput="renderDictionary()" placeholder="Begriff suchen"><div class="grid" id="dictList"></div></section><section id="bookStudy" class="page"><div id="bookContent"></div></section><section id="hadithReader" class="page"><h2>Hadith-Leser</h2><p>صحيح البخاري · صحيح مسلم</p><div class="card"><label>Sammlung <select id="hrBook"><option value="bukhari">Sahih al-Bukhari</option><option value="muslim">Sahih Muslim</option></select></label> <button class="action" onclick="hrLoad()">Sammlung laden</button><button class="action" onclick="hrResume()">Weiterlesen</button><p class="small">Arabische API-Ausgabe; digitale Vollständigkeit und Texttreue nicht unabhängig geprüft. Englische Übersetzung über externe Quellen. Internet erforderlich.</p><p><a href="https://github.com/fawazahmed0/hadith-api" target="_blank" rel="noopener">Technische Datenquelle</a> · <a href="https://sunnah.com/bukhari" target="_blank" rel="noopener">Bukhari</a> · <a href="https://sunnah.com/muslim" target="_blank" rel="noopener">Muslim</a></p><label>Kapitel <select id="hrSection" onchange="hrReset()"><option value="">Alle</option></select></label><input id="hrQuery" class="search" placeholder="Arabischer Begriff oder Hadithnummer" oninput="hrReset()"><label><input type="checkbox" id="hrOnlySaved" onchange="hrReset()"> Nur Lesezeichen</label><p id="hrStatus" role="status"></p></div><div id="hrResults"></div><div class="card"><button class="action" onclick="hrMove(-1)">← Vorherige Seite</button><span id="hrPage"></span><button class="action" onclick="hrMove(1)">Nächste Seite →</button></div></section><section id="academy" class="page">
+ <h2>Lernakademie</h2>
+ <p>Wähle einen der sechs Lernbereiche. Die Lektionen bauen thematisch aufeinander auf.</p>
+ <input class="search" id="lessonSearch" placeholder="Lektion oder Thema suchen..." oninput="renderAcademy()">
+ <div id="courseList"></div>
+</section>
+
+<section id="lesson" class="page">
+ <div id="lessonContent"></div>
+</section>
+
+<section id="quran" class="page">
+ <h2>Quranwissenschaften</h2>
+ <p>Grundlagen zur Offenbarung, zum Aufbau und zum Verständnis des Quran.</p>
+ <div class="card">
+  <h3>Der Quran als Offenbarung</h3>
+  <div class="verse">
+   <div class="arabic">إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ</div>
+   <p>„Gewiss, Wir haben die Ermahnung hinabgesandt, und Wir werden sie wahrlich bewahren.“</p>
+   <p class="source">Quran 15:9 · <a href="https://quran.com/15/9" target="_blank">Vers auf Quran.com</a></p>
+  </div>
+  <p>Muslime glauben, dass der Quran die Offenbarung Allahs ist, die dem Propheten Muhammad ﷺ durch Jibril übermittelt wurde. Er ist die letzte Offenbarung und eine zentrale Grundlage des islamischen Glaubens und der islamischen Praxis.</p>
+ </div>
+ <div class="card">
+  <h3>Was ist Tafsir?</h3>
+  <p>Tafsir ist die wissenschaftliche Erklärung des Quran. Dabei werden unter anderem die Sprache, der Zusammenhang der Verse, die Offenbarungsanlässe und die überlieferten Erklärungen berücksichtigt.</p>
+  <p>In dieser Akademie wird für die Tafsir-Wiedergaben insbesondere Ibn Kathir auf Quran.com verwendet. Die dortige englische Fassung „Ibn Kathir (Abridged)“ ist gekürzt. Deutsche Erklärungen werden daher als sinngemäße Wiedergaben gekennzeichnet und nicht als wörtliche deutsche Originalzitate ausgegeben.</p>
+ </div>
+ <div class="card">
+  <h3>Wichtige Begriffe</h3>
+  <ul>
+   <li><b>Wahy:</b> Offenbarung.</li>
+   <li><b>Asbab an-Nuzul:</b> Anlässe der Offenbarung.</li>
+   <li><b>Makki und Madani:</b> Einteilung der Offenbarungen nach der Hidschra.</li>
+   <li><b>Tafsir:</b> Erklärung und Auslegung des Quran.</li>
+   <li><b>Tadschwid:</b> Regeln der korrekten Quranrezitation.</li>
+  </ul>
+ </div>
+ <button class="action" onclick="openLesson('quran',0)">Lektion 1: Einführung in die Quranwissenschaften</button>
+</section>
+<section id="quranReader" class="page">
+  <h2>📖 Der edle Quran</h2>
+  <p>Der vollständige Quran mit arabischem Originaltext, Umschrift und deutscher Bedeutungsübersetzung.</p>
+
+  <div class="card">
+    <span class="tag">114 SUREN · 6.236 VERSE</span>
+    <h3>Dein Lesefortschritt</h3>
+    <div class="progress-meta">
+      <span id="quranProgressText">Noch keine Verse gelesen</span>
+      <strong id="quranProgressPercent">0 %</strong>
+    </div>
+    <div class="progress"><div id="quranProgressBar"></div></div>
+    <p class="small" id="quranLastRead">Dein Lesefortschritt wird auf diesem Gerät gespeichert.</p>
+    <button class="action" onclick="resumeQuran()">Weiterlesen →</button>
+  </div>
+
+  <div class="quran-layout">
+    <div class="quran-sidebar">
+      <h3>Surenauswahl</h3>
+      <input class="search" id="quranSearch" placeholder="Sure suchen..." oninput="filterSurahs()">
+      <select class="quran-select" id="surahSelect" onchange="loadSurah(this.value)">
+        <option value="">Suren werden geladen ...</option>
+      </select>
+      <p class="small">Wähle eine Sure aus, um ihren vollständigen Text zu lesen.</p>
+      <div class="quran-controls">
+        <button class="action" onclick="previousSurah()">← Vorherige</button>
+        <button class="action" onclick="nextSurah()">Nächste →</button>
+      </div>
+      <p class="small">Quelle der deutschen Bedeutungsübersetzung:</p>
+      <a class="taf-link" href="https://www.islam.de/quran" target="_blank">islam.de – Quranübersetzung ↗</a>
+    </div>
+
+    <div class="quran-reader">
+      <div class="card">
+        <div id="surahHeading">
+          <h3>Der Quran</h3>
+          <p>Wähle links eine Sure aus.</p>
+        </div>
+        <div class="quran-audio-card">
+          <strong>Ayah-Rezitation</strong>
+          <p class="small">Wähle einen Rezitator. Über den ▶-Button direkt an jeder Ayah kannst du genau diesen Vers abspielen.</p>
+          <label for="quranReciter" class="small">Rezitator auswählen</label><br>
+          <select id="quranReciter" class="quran-audio-select" onchange="changeQuranReciter()">
+            <option value="ar.alafasy">Mishary Rashid Alafasy</option>
+          </select>
+          <div class="quran-controls"><label>Wiedergabe <select id="audioMode" class="quran-audio-select"><option value="single">Einzelvers</option><option value="next">Nächste Ayah automatisch</option><option value="repeat">Ayah wiederholen</option></select></label><label>Tempo <select id="audioSpeed" class="quran-audio-select" onchange="document.getElementById('quranAudioPlayer').playbackRate=Number(this.value)"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option></select></label></div><audio id="quranAudioPlayer" class="quran-audio-player" controls preload="none"></audio>
+          <p id="quranAudioStatus" class="quran-status">Audioquelle: AlQuran Cloud · Wähle eine Ayah zum Abspielen.</p>
+        </div>
+        <div class="quran-toolbar">
+          <input class="search" id="verseSearch" placeholder="Vers in dieser Sure suchen..." oninput="filterVerses()">
+          <button class="action" onclick="markCurrentSurah()">Alle Verse als gelesen markieren</button>
+        </div>
+        <div id="quranVerses">
+          <div class="quran-loading">Der Quran-Lesebereich ist bereit.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Quellen und Textgrundlage</h3>
+    <p><b>Arabischer Originaltext:</b> Uthmani-Schreibweise des Quran.</p>
+    <p><b>Deutsche Bedeutungsübersetzung:</b> Scheich Abdullah As-Samit (F. Bubenheim) und Dr. Nadeem Elyas.</p>
+    <p><b>Umschrift:</b> zusätzliche lateinische Transliteration als Lesehilfe. Sie ersetzt nicht das Erlernen der arabischen Aussprache und Rezitation.</p>
+    <p><b>Rezitation:</b> AlQuran Cloud Audio-CDN. Die Wiedergabe erfolgt direkt von der Audioquelle; die Audiodateien werden nicht in dieser HTML-Datei gespeichert.</p>
+    <p class="small">AlQuran Cloud nennt in seinen Nutzungsbedingungen das Streamen und Einbetten von Rezitationen für persönliche und Bildungszwecke als erlaubt. Die Rechte an den Rezitationen verbleiben bei den jeweiligen Rezitatoren. Bitte beachte, dass die Rezitatoren bei kommerzieller Nutzung eine Entfernung verlangen können.</p>
+    <a class="taf-link" href="https://www.islam.de/quran" target="_blank" rel="noopener noreferrer">Originalquelle der deutschen Übersetzung auf islam.de ↗</a>
+    <br><a class="taf-link" href="https://alquran.cloud/cdn" target="_blank" rel="noopener noreferrer">AlQuran Cloud – Audio-CDN-Dokumentation ↗</a>
+    <br><a class="taf-link" href="https://alquran.cloud/terms-and-conditions" target="_blank" rel="noopener noreferrer">AlQuran Cloud – Nutzungsbedingungen ↗</a>
+  </div>
+</section>
+<section id="hadith" class="page">
+ <h2>Hadith-Bibliothek</h2><div class="card"><h3>Arabische Überlieferungen</h3><input class="search" id="hadSearch" oninput="renderHad3()" placeholder="Thema, Arabisch oder Quellenangabe"><div id="had3List"></div></div>
+ <p>Eine thematische Sammlung ausgewählter Überlieferungen aus den beiden Sahih-Werken.</p>
+ <div class="card">
+  <h3>Die Absicht</h3>
+  <div class="verse">
+   <p>„Die Taten sind entsprechend den Absichten.“</p>
+   <p class="source">Sahih al-Bukhari 1 · Sahih Muslim 1907</p>
+  </div>
+  <p>Dieser Hadith zeigt die Bedeutung der inneren Absicht für die Bewertung von Handlungen.</p>
+  <a class="taf-link" href="https://sunnah.com/bukhari:1" target="_blank">Sahih al-Bukhari 1 ansehen ↗</a>
+ </div>
+ <div class="card">
+  <h3>Der Hadith von Jibril</h3>
+  <p>Der Hadith erklärt Islam, Iman und Ihsan und gehört zu den grundlegenden Überlieferungen über die Religion.</p>
+  <p class="source">Sahih Muslim 8</p>
+  <a class="taf-link" href="https://sunnah.com/muslim:8" target="_blank">Sahih Muslim 8 ansehen ↗</a>
+ </div>
+ <div class="card">
+  <h3>Das Recht Allahs über Seine Diener</h3>
+  <p>Der Prophet ﷺ erklärte Muadh ibn Jabal, dass Allahs Recht über Seine Diener darin besteht, dass sie Ihm dienen und Ihm nichts beigesellen.</p>
+  <p class="source">Sahih al-Bukhari 2856 · Sahih Muslim 30</p>
+  <a class="taf-link" href="https://sunnah.com/bukhari:2856" target="_blank">Sahih al-Bukhari 2856 ansehen ↗</a>
+ </div>
+ <div class="card">
+  <h3>Die fünf Säulen des Islam</h3>
+  <p>Der Islam ist auf fünf Säulen aufgebaut: dem Glaubenszeugnis, dem Gebet, der Zakah, dem Fasten im Ramadan und der Pilgerfahrt.</p>
+  <p class="source">Sahih al-Bukhari 8 · Sahih Muslim 16</p>
+  <a class="taf-link" href="https://sunnah.com/bukhari:8" target="_blank">Sahih al-Bukhari 8 ansehen ↗</a>
+ </div>
+ <p class="small">Die Hadith-Bibliothek wird im Verlauf der Lektionen erweitert. Es werden keine Hadithe aus anderen Sammlungen als Beleg aufgenommen.</p>
+</section>
+
+<section id="quiz" class="page">
+ <h2>Wissenstest</h2>
+ <p>Teste dein Verständnis der bisher behandelten Grundlagen.</p>
+ <div id="generalQuiz"></div>
+</section>
+
+<section id="sources" class="page">
+ <h2>Quellen und Methodik</h2>
+ <div class="card">
+  <h3>1. Der Quran</h3>
+  <p>Der Quran ist die primäre Quelle der islamischen Glaubenslehre und Praxis.</p>
+  <a class="taf-link" href="https://quran.com" target="_blank">Quran.com ↗</a>
+ </div>
+ <div class="card">
+  <h3>2. Tafsir Ibn Kathir</h3>
+  <p>Für die Quranerklärungen wird die auf Quran.com verfügbare Fassung „Ibn Kathir (Abridged)“ verwendet. Sie ist eine gekürzte englische Fassung. Deutsche Wiedergaben werden als sinngemäße Übertragungen gekennzeichnet.</p>
+  <a class="taf-link" href="https://quran.com" target="_blank">Quran.com – Tafsir ↗</a>
+ </div>
+ <div class="card">
+  <h3>3. Hadith</h3>
+  <ul>
+   <li>Sahih al-Bukhari</li>
+   <li>Sahih Muslim</li>
+  </ul>
+  <p>Andere Hadith-Sammlungen werden nicht als Hadithquelle dieser Lernplattform verwendet.</p>
+  <a class="taf-link" href="https://sunnah.com/bukhari" target="_blank">Sahih al-Bukhari ↗</a><br>
+  <a class="taf-link" href="https://sunnah.com/muslim" target="_blank">Sahih Muslim ↗</a>
+ </div>
+ <div class="card">
+  <h3>4. Klassische Studienwerke</h3>
+  <p><strong>Aqida und Tawhid:</strong> Al-Arbaʿīn an-Nawawiyyah (als thematischer Einstieg unter Beachtung der Hadith-Quellenregel), Thalāthat al-Uṣūl, Al-Qawāʿid al-Arbaʿ, Nawāqiḍ al-Islām, Kitāb at-Tawḥīd mit Sharḥ und Al-ʿAqīdah al-Wāsiṭiyyah mit Sharḥ.</p>
+  <p><strong>Frühe sunnitische Überlieferungen:</strong> Sharḥ Iʿtiqād ar-Rāzīyayn sowie Kitāb as-Sunnah von ʿAbdullāh ibn Aḥmad. Als alternative Studienquelle wird Kitāb as-Sunnah von Ḥarb ibn Ismāʿīl al-Kirmānī berücksichtigt; die Auswahl und genaue Ausgabe werden transparent angegeben.</p>
+  <p><strong>Hanbalitischer Fiqh:</strong> Akhṣar al-Mukhtaṣarāt als kompakter Einstieg und Zād al-Mustaqniʿ als weiterführender Text, jeweils mit Sharḥ und Belegen.</p>
+  <p class="small">Die klassischen Werke werden nicht unkritisch oder ohne Kontext übernommen. Zuschreibungen, Textfassungen, Sharḥ-Ausgaben und Belegstellen werden bei der Ausarbeitung der jeweiligen Lektionen ausgewiesen.</p>
+ </div>
+ <div class="card">
+  <h3>5. Methodische Ausrichtung</h3>
+  <p>Die Plattform behandelt den Islam aus sunnitischer Perspektive und berücksichtigt die atharitische Tradition. Im Bereich Fiqh liegt der Schwerpunkt auf der hanbalitischen Rechtsschule. Abweichende Positionen innerhalb des sunnitischen Spektrums werden sachlich und ohne pauschale Abwertung dargestellt.</p>
+ </div>
+ <div class="card">
+  <h3>6. Umgang mit Quellen</h3>
+  <ul>
+   <li>Quranverse werden mit Sure und Versnummer angegeben.</li>
+   <li>Hadithe werden mit Sammlung und Nummer angegeben.</li>
+   <li>Nummerierungen können je nach Ausgabe variieren.</li>
+   <li>Sinngemäße Erklärungen werden nicht als wörtliche Zitate ausgegeben.</li>
+   <li>Nicht überprüfte Quelleninhalte werden nicht als gesicherte Zitate dargestellt.</li>
+  </ul>
+ </div>
+</section>
+
+<div class="footer">Islam Academy · Lernen mit Quellen, Sorgfalt und Verständnis</div>
+</main>
+</div>
+
+<script>
+const courses = [
+{
+ id:"aqida", name:"Aqida – Glaubenslehre", desc:"Die Grundlagen des sunnitischen Glaubens und die Lehre von Tawhid.", lessons:[
+ ["Einführung in die Aqida","Grundlagen des Glaubens und die Bedeutung der Aqida."],
+ ["Islam, Iman und Ihsan","Die drei Ebenen der Religion anhand des Hadith von Jibril."],
+ ["Die Schahada und ihre Bedingungen","Bedeutung des Glaubenszeugnisses und seine Voraussetzungen."],
+ ["Die sechs Säulen des Iman","Die sechs grundlegenden Glaubensinhalte."],
+ ["Tawhid ar-Rububiyyah","Allah als alleiniger Schöpfer, Herr und Versorger."],
+ ["Tawhid al-Uluhiyyah","Allah allein gebührt jede Form der Anbetung."],
+ ["Tawhid al-Asma wa-s-Sifat","Die Namen und Eigenschaften Allahs."],
+ ["Schirk – die Beigesellung","Großer und kleiner Schirk und ihre Unterscheidung."],
+ ["Die Engel","Glaube an die Engel und ihre Aufgaben."],
+ ["Die offenbarten Bücher","Tora, Evangelium, Psalmen und Quran."],
+ ["Die Propheten und Gesandten","Ihre Aufgabe, Eigenschaften und Stellung."],
+ ["Der Quran als Wort Allahs","Offenbarung und Bedeutung des Quran."],
+ ["Der Jüngste Tag","Auferstehung, Abrechnung, Paradies und Hölle."],
+ ["Al-Qadar – die Vorherbestimmung","Wissen, Niederschrift, Wille und Erschaffung."],
+ ["Iman, Kufr und Nifaq","Glaube, Unglaube und Heuchelei differenziert verstehen."],
+ ["Sünden, Reue und Vergebung","Die Bedeutung von Tawbah und Allahs Barmherzigkeit."],
+ ["Sunnah, Bid'ah und die Sahaba","Die Bedeutung der prophetischen Sunnah und der Gefährten."],
+ ["Weitere Aqida-Fragen","Vertiefung klassischer Glaubensfragen und Schutz vor Missverständnissen."]
+ ]},
+{
+ id:"quran",name:"Quranwissenschaften",desc:"Offenbarung, Aufbau, Rezitation und Tafsir.",lessons:[
+ ["Einführung in die Quranwissenschaften","Was sind Quranwissenschaften und welche Fragen behandeln sie?"],
+ ["Die Offenbarung des Quran","Wahy, Jibril und die Offenbarung an Muhammad ﷺ."],
+ ["Der Aufbau des Quran","Suren, Verse, Juz und die Ordnung des Mushaf."],
+ ["Makki und Madani","Die Einteilung der Offenbarungen und ihr historischer Zusammenhang."],
+ ["Einführung in den Tafsir","Wie Quranverse im Licht der Offenbarung erklärt werden."],
+ ["Tadschwid und Rezitation","Grundlagen der respektvollen und korrekten Rezitation."]
+ ]},
+{
+ id:"hadith",name:"Hadithwissenschaften",desc:"Sunnah, Überlieferung und die Bewertung von Hadithen.",lessons:[
+ ["Einführung in die Hadithwissenschaft","Was ist ein Hadith und warum ist er wichtig?"],
+ ["Sunnah und Hadith","Unterschied und Zusammenhang der Begriffe."],
+ ["Isnad und Matn","Überlieferungskette und Text eines Hadith."],
+ ["Sahih, Hasan und Da'if","Grundbegriffe der Hadithbewertung."],
+ ["Sahih al-Bukhari und Sahih Muslim","Die Stellung der beiden Sahih-Werke."],
+ ["Wie man Hadithe versteht","Kontext, Zusammenführung von Belegen und Gelehrtenkommentar."]
+ ]},
+{
+ id:"fiqh",name:"Fiqh – Islamische Rechtslehre",desc:"Grundlagen der religiösen Praxis mit Schwerpunkt Hanbali.",lessons:[
+ ["Einführung in den Fiqh","Was ist Fiqh und wie entstehen Rechtsurteile?"],
+ ["Taharah – Reinheit","Wudu, Ghusl und die Grundlagen der rituellen Reinheit."],
+ ["Das Gebet – Salah","Voraussetzungen, Säulen und Bedeutung des Gebets."],
+ ["Das Fasten – Sawm","Grundlagen des Fastens im Ramadan."],
+ ["Zakah","Die verpflichtende Abgabe und ihre Grundprinzipien."],
+ ["Hajj und Umrah","Grundlagen der Pilgerfahrt."]
+ ]},
+{
+ id:"sira",name:"Sira und islamische Geschichte",desc:"Das Leben des Propheten ﷺ und die frühe muslimische Gemeinschaft.",lessons:[
+ ["Arabien vor dem Islam","Gesellschaft, Religion und historische Ausgangslage."],
+ ["Die Geburt und Jugend des Propheten ﷺ","Die frühe Lebenszeit Muhammads ﷺ."],
+ ["Die erste Offenbarung","Der Beginn der prophetischen Sendung."],
+ ["Die mekkanische Periode","Verkündigung, Widerstand und Standhaftigkeit."],
+ ["Die Hidschra nach Medina","Auswanderung und Aufbau der Gemeinschaft."],
+ ["Die medinensische Periode","Gemeinschaft, Verträge und wichtige Ereignisse."]
+ ]},
+{
+ id:"theology",name:"Theologie und Glaubensfragen",desc:"Vertiefende Fragen und sachliche theologische Auseinandersetzung.",lessons:[
+ ["Was bedeutet Wissen im Islam?","Offenbarung, Vernunft und Erkenntnis."],
+ ["Allahs Existenz und Schöpfung","Kontingenz, Ursache und die Abhängigkeit der Schöpfung."],
+ ["Die Namen und Eigenschaften Allahs vertieft","Sprachliche und theologische Grundregeln."],
+ ["Qadar und menschliche Verantwortung","Wie Vorherbestimmung und Verantwortung zusammenhängen."],
+ ["Umgang mit Meinungsverschiedenheiten","Adab al-Ikhtilaf und die Grenzen eigener Urteile."],
+ ["Glaubensfragen und Zweifel","Methodischer Umgang mit Fragen und Einwänden."]
+ ]}
+];
+
+const lessonDetails = {
+ "aqida-0":{
+ intro:"Aqida bezeichnet die Glaubensüberzeugungen, an denen ein Muslim festhält. Sie behandelt die grundlegenden Aussagen über Allah, die Engel, die Offenbarung, die Gesandten, den Jüngsten Tag und die Vorherbestimmung.",
+ sections:[
+ ["Was bedeutet Aqida?","Das arabische Wort Aqida hängt mit dem Verb für fest verbinden oder festhalten zusammen. In der islamischen Wissenschaft bezeichnet es die grundlegenden Glaubensüberzeugungen."],
+ ["Die Grundlage des Glaubens","Die Glaubenslehre wird aus Quran und authentischer Sunnah verstanden. Die Aussagen der Gelehrten helfen bei der Erklärung und systematischen Ordnung der Belege."],
+ ["Warum ist Aqida wichtig?","Der Glaube bildet die Grundlage der religiösen Praxis. Wissen über Allah und die Offenbarung soll zu aufrichtiger Anbetung und verantwortlichem Handeln führen."]
+ ],verse:["وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ","Und Ich habe die Dschinn und die Menschen nur dazu erschaffen, damit sie Mir dienen.","51:56"]
+ },
+ "aqida-1":{
+ intro:"Der Hadith von Jibril fasst die drei Ebenen Islam, Iman und Ihsan zusammen. Er ist eine zentrale Grundlage für das Verständnis der Religion.",
+ sections:[
+ ["Islam","Der Prophet ﷺ erklärte die fünf Säulen: Schahada, Gebet, Zakah, Fasten im Ramadan und Hajj für denjenigen, der dazu imstande ist."],
+ ["Iman","Im Hadith werden sechs Glaubensinhalte genannt: Allah, Seine Engel, Seine Bücher, Seine Gesandten, der Jüngste Tag und al-Qadar."],
+ ["Ihsan","Ihsan bedeutet, Allah so zu dienen, als ob man Ihn sähe. Auch wenn der Mensch Allah nicht sieht, weiß er, dass Allah ihn sieht."]
+ ],hadith:"Sahih Muslim 8",hadithText:"Der Hadith von Jibril behandelt Islam, Iman und Ihsan in einer zusammenhängenden Erklärung."
+ },
+ "aqida-2":{
+ intro:"Die Schahada ist das Glaubenszeugnis. Sie besteht aus der Aussage, dass niemand das Recht auf Anbetung besitzt außer Allah und dass Muhammad der Gesandte Allahs ist.",
+ sections:[
+ ["La ilaha illa Allah","Die Aussage verneint das Recht auf Anbetung für alles außer Allah und bestätigt es allein für Allah."],
+ ["Muhammad Rasul Allah","Der Muslim bezeugt, dass Muhammad ﷺ Allahs Gesandter ist. Seine authentische Sunnah ist maßgeblich für das Verständnis der Religion."],
+ ["Bedingungen der Schahada","In der Lehrtradition werden unter anderem Wissen, Gewissheit, Aufrichtigkeit, Wahrhaftigkeit, Annahme, Hingabe und Liebe genannt. Diese bekannte Siebenerliste ist eine didaktische Zusammenfassung, keine einzelne Hadith-Aufzählung."]
+ ],verse:["فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ","Wisse also, dass es keinen anbetungswürdigen Gott außer Allah gibt.","47:19"]
+ },
+ "aqida-3":{
+ intro:"Der Hadith von Jibril nennt sechs Säulen des Iman. Diese bilden die grundlegenden Glaubensinhalte des Muslims.",
+ sections:[
+ ["Glaube an Allah und die Engel","Allah ist der alleinige Herr und einzig Berechtigte für Anbetung. Die Engel sind Geschöpfe Allahs, die Ihm gehorsam dienen."],
+ ["Glaube an Bücher und Gesandte","Allah offenbarte Schriften und sandte Gesandte. Der Quran ist die letzte Offenbarung und Muhammad ﷺ der letzte Prophet."],
+ ["Glaube an den Jüngsten Tag und al-Qadar","Der Muslim glaubt an Auferstehung und Abrechnung sowie an Allahs umfassendes Wissen, Seine Niederschrift, Seinen Willen und Seine Schöpfung."]
+ ],hadith:"Sahih Muslim 8",hadithText:"Im Hadith von Jibril erklärt der Prophet ﷺ die sechs Säulen des Iman."
+ },
+ "aqida-4":{
+ intro:"Tawhid ar-Rububiyyah bedeutet, Allah allein als Schöpfer, Eigentümer, Versorger und Lenker der Schöpfung anzuerkennen.",
+ sections:[
+ ["Allah ist der Schöpfer","Die gesamte Schöpfung ist von Allah abhängig. Nichts existiert unabhängig von Ihm."],
+ ["Allah ist der Versorger","Alle Geschöpfe sind auf Allah angewiesen. Menschen können Mittel zur Versorgung einsetzen, doch die letztliche Versorgung liegt bei Allah."],
+ ["Rububiyyah und Uluhiyyah","Die Anerkennung Allahs als Schöpfer muss mit der ausschließlichen Anbetung Allahs verbunden sein."]
+ ],verse:["اللَّهُ خَالِقُ كُلِّ شَيْءٍ","Allah ist der Schöpfer von allem.","39:62"]
+ },
+ "aqida-5":{
+ intro:"Tawhid al-Uluhiyyah bedeutet, Allah allein mit allen Formen der Anbetung zu verehren und keinem anderen Wesen einen Anteil daran zu geben.",
+ sections:[
+ ["Der Zweck der Erschaffung","Der Quran erklärt, dass Menschen und Dschinn erschaffen wurden, um Allah zu dienen."],
+ ["Alle Propheten riefen zum Tawhid auf","Der Quran beschreibt den gemeinsamen Aufruf der Gesandten: Allah allein zu dienen und falsche Gottheiten zu meiden."],
+ ["Was gehört zur Anbetung?","Dazu gehören Gebet, Bittgebet, Opfer, Gelübde und innere Handlungen wie Hoffnung, Furcht und Vertrauen in ihrer religiösen Bedeutung."],
+ ["Erlaubte Hilfe und Anbetung unterscheiden","Einen Arzt um Behandlung oder einen Freund um praktische Hilfe zu bitten ist nicht automatisch Anbetung. Die Einzelheiten von Bittgebet, Fürsprache und Tawassul müssen anhand der jeweiligen Belege differenziert behandelt werden."]
+ ],verse:["وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ","Und Ich habe die Dschinn und die Menschen nur dazu erschaffen, damit sie Mir dienen.","51:56"],
+ hadith:"Sahih al-Bukhari 2856 · Sahih Muslim 30",
+ hadithText:"Der Prophet ﷺ erklärte Muadh ibn Jabal, dass Allahs Recht über Seine Diener darin besteht, dass sie Ihm dienen und Ihm nichts beigesellen."
+ },
+ "aqida-6":{
+ intro:"Tawhid al-Asma wa-s-Sifat behandelt Allahs Namen und Eigenschaften, wie sie im Quran und in der authentischen Sunnah überliefert sind.",
+ sections:[
+ ["Allahs Namen","Allah besitzt die vollkommensten Namen. Sie weisen auf Seine Vollkommenheit hin und sind nicht mit den Namen der Geschöpfe gleichzusetzen."],
+ ["Allahs Eigenschaften","Die Eigenschaften Allahs werden auf Grundlage der Offenbarung bestätigt, ohne sie zu verfälschen oder Allah mit der Schöpfung gleichzusetzen."],
+ ["Die Grenzen menschlichen Wissens","Der Mensch beschreibt Allah nicht aus eigener Vorstellung heraus. Maßgeblich sind die Offenbarungstexte und die Regeln ihres Verständnisses."]
+ ],verse:["لَيْسَ كَمِثْلِهِ شَيْءٌ وَهُوَ السَّمِيعُ الْبَصِيرُ","Nichts ist Ihm gleich; und Er ist der Allhörende und Allsehende.","42:11"]
+ },
+ "aqida-7":{
+ intro:"Schirk bedeutet, Allah etwas beizugesellen. Die klassische sunnitische Lehre unterscheidet unter anderem zwischen großem und kleinem Schirk.",
+ sections:[
+ ["Großer Schirk","Großer Schirk bedeutet, eine Form der Anbetung einem anderen als Allah zu widmen. Die Einordnung konkreter Fälle erfordert Wissen über Handlung, Belege und Voraussetzungen."],
+ ["Kleiner Schirk","Als kleiner Schirk werden Handlungen und Aussagen bezeichnet, die in den Offenbarungstexten als Schirk benannt sind, ohne automatisch den großen Schirk zu bedeuten. Ein bekanntes Beispiel ist das Handeln um des Ansehens willen."],
+ ["Vorsicht bei Urteilen über Personen","Die allgemeine Einordnung einer Handlung ist nicht dasselbe wie das Urteil über eine bestimmte Person. Bedingungen, Hindernisse, Wissen und mögliche Entschuldigungsgründe müssen berücksichtigt werden."]
+ ],verse:["إِنَّ اللَّهَ لَا يَغْفِرُ أَن يُشْرَكَ بِهِ وَيَغْفِرُ مَا دُونَ ذَٰلِكَ لِمَن يَشَاءُ","Allah vergibt gewiss nicht, dass man Ihm etwas beigesellt. Was darunter liegt, vergibt Er, wem Er will.","4:48"]
+ },
+ "aqida-8":{
+ intro:"Muslime glauben an die Engel als Geschöpfe Allahs, die Ihm gehorsam dienen und Aufgaben erfüllen, die Allah ihnen aufgetragen hat.",
+ sections:[
+ ["Die Natur der Engel","Engel gehören zur unsichtbaren Welt. Ihr Wesen und ihre Aufgaben werden anhand der Offenbarung verstanden."],
+ ["Jibril","Jibril überbrachte die Offenbarung an die Propheten."],
+ ["Weitere Engel","In den Offenbarungstexten werden unter anderem Mika'il und weitere Engel erwähnt. Über ihre Aufgaben wird nur das ausgesagt, was durch Belege gestützt ist."]
+ ],verse:["لَا يَعْصُونَ اللَّهَ مَا أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ","Sie widersetzen sich Allah nicht in dem, was Er ihnen befiehlt, und tun, was ihnen befohlen wird.","66:6"]
+ },
+ "aqida-9":{
+ intro:"Der Glaube an die offenbarten Bücher bedeutet, dass Allah Schriften an Seine Gesandten herabgesandt hat, um die Menschen rechtzuleiten.",
+ sections:[
+ ["Die früheren Offenbarungen","Zu den im Quran genannten Offenbarungen gehören die Tora, das Evangelium und die Psalmen."],
+ ["Der Quran","Der Quran ist die letzte Offenbarung und Maßstab für die Muslime."],
+ ["Glaube an die Offenbarung","Muslime glauben an die ursprünglichen Offenbarungen, ohne jede heute vorhandene Textfassung automatisch mit dem ursprünglichen Offenbarungstext gleichzusetzen."]
+ ],verse:["نَزَّلَ عَلَيْكَ الْكِتَابَ بِالْحَقِّ مُصَدِّقًا لِّمَا بَيْنَ يَدَيْهِ","Er hat das Buch mit der Wahrheit auf dich herabgesandt, das bestätigt, was vor ihm war.","3:3"]
+ },
+ "aqida-10":{
+ intro:"Allah sandte Propheten und Gesandte, um den Menschen Seine Botschaft zu übermitteln und sie zur Anbetung Allahs allein aufzurufen.",
+ sections:[
+ ["Aufgabe der Gesandten","Die Gesandten verkündeten die Offenbarung, erklärten die Botschaft und riefen ihre Gemeinschaften zur Rechtleitung."],
+ ["Gemeinsame Botschaft","Der zentrale Aufruf aller Propheten war die Anbetung Allahs allein."],
+ ["Muhammad ﷺ als letzter Prophet","Der Quran bezeichnet Muhammad ﷺ als Siegel der Propheten."]
+ ],verse:["مَّا كَانَ مُحَمَّدٌ أَبَا أَحَدٍ مِّن رِّجَالِكُمْ وَلَٰكِن رَّسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ","Muhammad ist Allahs Gesandter und das Siegel der Propheten.","33:40"]
+ },
+ "aqida-11":{
+ intro:"Der Quran ist die Offenbarung Allahs und die letzte Schrift. Muslime glauben an seine göttliche Herkunft und seine Bewahrung.",
+ sections:[
+ ["Offenbarung","Der Quran wurde dem Propheten Muhammad ﷺ durch Jibril offenbart."],
+ ["Rezitation und Verständnis","Der Quran wird rezitiert, gelernt, verstanden und im Leben umgesetzt."],
+ ["Bewahrung","Der Quran erklärt, dass Allah die Ermahnung herabgesandt hat und sie bewahren wird."]
+ ],verse:["إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ","Gewiss, Wir haben die Ermahnung hinabgesandt, und Wir werden sie wahrlich bewahren.","15:9"]
+ },
+ "aqida-12":{
+ intro:"Der Glaube an den Jüngsten Tag umfasst den Tod, das Leben im Grab, die Auferstehung, die Abrechnung und das endgültige Ziel im Jenseits.",
+ sections:[
+ ["Auferstehung","Die Menschen werden nach dem Tod auferweckt und vor Allah versammelt."],
+ ["Abrechnung und Gerechtigkeit","Die Taten werden nicht vergessen. Allah richtet vollkommen gerecht."],
+ ["Paradies und Höllenfeuer","Beide gehören zu den im Quran beschriebenen Realitäten des Jenseits. Die Texte sollen mit Ehrfurcht und ohne spekulative Ausschmückungen behandelt werden."]
+ ],verse:["فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ","Wer auch nur das Gewicht eines Stäubchens Gutes tut, wird es sehen.","99:7"]
+ },
+ "aqida-13":{
+ intro:"Al-Qadar bezeichnet die göttliche Vorherbestimmung. Die sunnitische Lehrtradition erklärt sie durch vier grundlegende Aspekte.",
+ sections:[
+ ["Allahs Wissen","Allah weiß alles, was war, was ist und was sein wird."],
+ ["Die Niederschrift","Allah hat die Dinge niedergeschrieben, bevor sie eintreten."],
+ ["Wille und Erschaffung","Nichts geschieht außerhalb von Allahs Willen und Schöpfung."],
+ ["Menschliche Verantwortung","Der Mensch handelt mit einem Willen und einer Fähigkeit, die Allah ihm gegeben hat. Er bleibt für seine Entscheidungen verantwortlich."]
+ ],verse:["إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ","Gewiss, Wir haben jedes Ding nach einem Maß erschaffen.","54:49"]
+ },
+ "aqida-14":{
+ intro:"Iman, Kufr und Nifaq sind zentrale Begriffe der islamischen Glaubenslehre. Sie müssen anhand der Offenbarung und mit wissenschaftlicher Sorgfalt verstanden werden.",
+ sections:[
+ ["Iman","Iman umfasst Glauben, Aussage und Handlung. In der sunnitischen Lehrtradition wird erläutert, dass Iman durch Gehorsam zunimmt und durch Sünden abnehmen kann."],
+ ["Kufr","Kufr bezeichnet Unglauben. Die Einordnung konkreter Aussagen und Handlungen ist ein ernstes wissenschaftliches Thema."],
+ ["Nifaq","Nifaq kann eine innere Glaubensheuchelei oder bestimmte Eigenschaften heuchlerischen Verhaltens bezeichnen. Die Begriffe müssen im jeweiligen Textzusammenhang verstanden werden."],
+ ["Takfir","Pauschale Urteile über Einzelpersonen sind unzulässig. Voraussetzungen, Hindernisse und die Zuständigkeit qualifizierter Gelehrter sind zu beachten."]
+ ],verse:["إِنَّمَا الْمُؤْمِنُونَ الَّذِينَ إِذَا ذُكِرَ اللَّهُ وَجِلَتْ قُلُوبُهُمْ","Die Gläubigen sind diejenigen, deren Herzen erbeben, wenn Allah erwähnt wird.","8:2"]
+ },
+ "aqida-15":{
+ intro:"Der Islam lehrt, dass Sünden ernst zu nehmen sind, zugleich aber die Tür der Reue offensteht.",
+ sections:[
+ ["Tawbah","Aufrichtige Reue umfasst das Aufgeben der Sünde, Bedauern, den Entschluss, nicht zurückzukehren, und – wenn Rechte anderer betroffen sind – die Wiederherstellung dieser Rechte."],
+ ["Allahs Barmherzigkeit","Der Quran verbietet die Verzweiflung an Allahs Barmherzigkeit."],
+ ["Große und kleine Sünden","Die Gelehrten unterscheiden verschiedene Arten und Schweregrade von Sünden. Die Einordnung muss anhand der Belege erfolgen."]
+ ],verse:["لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ","Verzweifelt nicht an Allahs Barmherzigkeit.","39:53"]
+ },
+ "aqida-16":{
+ intro:"Die Sunnah ist die authentisch überlieferte Lebensweise und Lehre des Propheten ﷺ. Die Sahaba sind die Gefährten, die ihn im Glauben begleiteten.",
+ sections:[
+ ["Bedeutung der Sunnah","Die Sunnah erklärt und konkretisiert die Offenbarung und ist eine Grundlage des islamischen Verständnisses."],
+ ["Die Gefährten","Die Sahaba überlieferten die Religion und unterstützten den Propheten ﷺ. Ihre Stellung wird in der sunnitischen Tradition besonders gewürdigt."],
+ ["Bid'ah","Der Begriff Bid'ah wird in der Religionslehre für religiöse Neuerungen verwendet. Seine Anwendung auf konkrete Fälle erfordert eine genaue Kenntnis der jeweiligen Definitionen und Belege."]
+ ],hadith:"Sahih al-Bukhari 2697 · Sahih Muslim 1718",hadithText:"Die beiden Überlieferungen behandeln die Zurückweisung einer in der Religion neu eingeführten Angelegenheit, die nicht zu ihr gehört."
+ },
+ "aqida-17":{
+ intro:"Diese Lektion führt weitere Fragen zusammen, die in der klassischen sunnitischen Glaubenslehre behandelt werden.",
+ sections:[
+ ["Wissen und Demut","Nicht jede theologische Frage lässt sich mit einer kurzen Antwort lösen. Die Grenzen des eigenen Wissens anzuerkennen gehört zur wissenschaftlichen Redlichkeit."],
+ ["Unterschiede unter Sunniten","Innerhalb des sunnitischen Spektrums bestehen Unterschiede in bestimmten theologischen und rechtlichen Fragen. Sie sollen sachlich dargestellt werden."],
+ ["Umgang mit Gelehrten","Gelehrte werden respektiert, aber ihre Aussagen werden anhand der Offenbarung und der wissenschaftlichen Argumentation eingeordnet."]
+ ]}
+};
+
+const aqidaExpansion = [["Die drei Grundlagen", "Die drei Leitfragen des Werkes Thalāthat al-Uṣūl betreffen den Herrn, die Religion und den Propheten. Sie verbinden Glaubenswissen mit religiöser Praxis. Tawhid ist dabei nicht lediglich die Anerkennung eines Schöpfers, sondern schließt die Ausrichtung der Anbetung auf Allah ein.", "Welche drei Grundlagen werden behandelt?", "Allah, die Religion und der Prophet", "Nur die Geschichte der Propheten", "Thalāthat al-Uṣūl"], ["Das Verhältnis der drei Ebenen", "Islam bezeichnet im Zusammenhang des Jibril-Hadiths die äußerlich sichtbaren Pflichten, Iman die Glaubensinhalte und Ihsan die Vollkommenheit der Anbetung. Diese Unterscheidung bedeutet nicht, dass äußere Praxis und innerer Glaube voneinander unabhängig wären. Ihsan verlangt Aufmerksamkeit gegenüber der eigenen Absicht.", "Was bezeichnet Ihsan?", "Allah in dem Bewusstsein dienen, dass Er einen sieht", "Nur äußerliche Handlungen", "Al-Arbaʿīn an-Nawawiyyah, Hadith 2; Muslim 8"], ["Verneinung und Bestätigung", "Das Glaubenszeugnis verbindet die Verneinung eines fremden Anbetungsrechts mit der Bestätigung des alleinigen Anbetungsrechts Allahs. Das zweite Zeugnis verbindet die religiöse Praxis mit der prophetischen Botschaft. Aufrichtigkeit und Verständnis sind deshalb nicht bloß sprachliche Fragen.", "Was bestätigt La ilaha illa Allah?", "Allah allein gebührt Anbetung", "Alle Gottheiten sind gleichberechtigt", "Thalāthat al-Uṣūl"], ["Zusammenhang der Glaubenssäulen", "Die sechs Glaubenssäulen bilden ein zusammenhängendes Verständnis der Religion. Der Glaube an Offenbarung setzt die Anerkennung des Senders und der Übermittlung voraus. Der Glaube an das Jenseits verbindet gegenwärtiges Handeln mit zukünftiger Verantwortung.", "Wie viele Glaubenssäulen nennt der Jibril-Hadith?", "Sechs", "Fünf", "Muslim 8; Al-Arbaʿīn an-Nawawiyyah, Hadith 2"], ["Schöpfer und geschaffene Ursachen", "Die Anerkennung Allahs als Herrn schließt die Nutzung geschaffener Mittel nicht aus. Arbeit, Medizin und menschliche Hilfe sind Beispiele für Ursachen innerhalb der Schöpfung. Sie besitzen nach dieser Glaubenslehre keine von Allah unabhängige Herrschaft.", "Widerspricht die Nutzung medizinischer Hilfe der Rububiyyah?", "Nein", "Immer", "Al-Qawāʿid al-Arbaʿ, erste Regel"], ["Anbetung und Absicht", "Die religiöse Anbetung umfasst äußere und innere Handlungen. Ihre Ausrichtung und Absicht sind entscheidend. Gewöhnliche Hilfe unter Menschen muss von religiöser Verehrung unterschieden werden. Nicht jede Bitte an einen Menschen ist daher eine religiöse Anrufung.", "Wem gebührt religiöse Anbetung?", "Allah allein", "Jedem rechtschaffenen Menschen", "Kitāb at-Tawḥīd, einleitende Themen"], ["Bestätigung ohne Gleichsetzung", "Die atharitische Methode bestätigt die offenbarten Namen und Eigenschaften, ohne ihre Beschaffenheit festzulegen oder sie mit geschöpflichen Eigenschaften gleichzusetzen. Sure 42:11 verbindet die Verneinung einer Gleichheit mit der Bestätigung des Hörens und Sehens. Andere sunnitische Schulen unterscheiden sich teilweise in ihrer Auslegungsmethode.", "Was wird bei der Bestätigung der Eigenschaften vermieden?", "Gleichsetzung mit Geschöpfen und Festlegung des Wie", "Jede Bestätigung offenbarter Eigenschaften", "Al-ʿAqīdah al-Wāsiṭiyyah, Abschnitt über Eigenschaften"], ["Reue und individuelle Urteile", "Die Warnung vor Schirk darf nicht als Aussage verstanden werden, dass aufrichtige Reue vor dem Tod ausgeschlossen sei. Allgemeine Kategorien einer Handlung und Urteile über konkrete Personen sind zu unterscheiden. Unwissen über einen Einzelfall erlaubt kein eigenmächtiges Urteil.", "Ist die Einordnung einer Handlung automatisch ein Urteil über jede Person?", "Nein", "Ja", "Al-Qawāʿid al-Arbaʿ; Nawāqiḍ al-Islām als weiterführende Lektüre"], ["Das Verborgene", "Der Glaube an Engel beruht auf Offenbarung, nicht auf frei erfundenen Beschreibungen. Der Quran nennt unterschiedliche Aufgaben. Aus einer einzelnen Beschreibung darf nicht ohne weiteren Beleg auf sämtliche Engel geschlossen werden.", "Worauf stützt sich das Wissen über Engel?", "Offenbarung", "Freie Spekulation", "Muslim 8"], ["Offenbarung und Textüberlieferung", "Der Glaube an frühere Bücher betrifft die von Allah offenbarten Schriften. Die Frage nach der Überlieferung heutiger Textfassungen ist davon zu unterscheiden. Der Quran besitzt für Muslime die maßgebliche Stellung als letzte Offenbarung.", "Was ist Gegenstand des Glaubens an frühere Bücher?", "Ihre ursprüngliche göttliche Offenbarung", "Jede spätere Textfassung unterschiedslos", "Muslim 8"], ["Einheit der Botschaft", "Die Gesandten riefen zur Anbetung Allahs auf. Einzelne religiöse Vorschriften konnten sich zwischen ihren Gemeinschaften unterscheiden. Die gemeinsame Grundlage der Botschaft ist daher von den jeweiligen praktischen Vorschriften zu unterscheiden.", "Was ist die gemeinsame Grundlage der prophetischen Botschaft?", "Anbetung Allahs allein", "Identische Einzelvorschriften in jeder Gemeinschaft", "Thalāthat al-Uṣūl"], ["Allahs Rede", "In der atharitischen Glaubenslehre gilt der Quran als Allahs unerschaffenes Wort. Davon sind menschliche Rezitationshandlungen, Stimmen und materielle Schreibmittel zu unterscheiden. Diese Unterscheidung verhindert eine Vermischung der göttlichen Rede mit menschlichen Handlungen.", "Wie wird der Quran in der atharitischen Lehre eingeordnet?", "Als Allahs unerschaffenes Wort", "Als menschliche Erfindung", "Al-ʿAqīdah al-Wāsiṭiyyah, Abschnitt über den Quran"], ["Verantwortung im Jenseits", "Der Glaube an die Abrechnung soll zu verantwortlichem Handeln führen. Hoffnung auf Allahs Barmherzigkeit und Furcht vor der Abrechnung gehören zusammen. Einzelheiten des Jenseits werden nicht ohne Offenbarungsbeleg ausgeschmückt.", "Welche Konsequenz hat der Glaube an die Abrechnung?", "Verantwortung für die eigenen Taten", "Gleichgültigkeit gegenüber den eigenen Taten", "Al-ʿAqīdah al-Wāsiṭiyyah, Abschnitt über den Jüngsten Tag"], ["Vorherbestimmung und Handeln", "Allahs umfassendes Wissen und die menschliche Verantwortlichkeit werden gemeinsam bestätigt. Die Vorherbestimmung dient nicht als Rechtfertigung für bewusstes Fehlverhalten. Der Mensch kennt seine zukünftige Bestimmung nicht und soll deshalb verantwortungsvoll handeln.", "Hebt Qadar die menschliche Verantwortung auf?", "Nein", "Ja", "Al-ʿAqīdah al-Wāsiṭiyyah, Abschnitt über Qadar"], ["Glaube und Sünde", "Die atharitische Lehre beschreibt Iman als Glauben, Aussage und Handlung, der zu- und abnehmen kann. Nicht jede Sünde ist mit dem Austritt aus dem Islam gleichzusetzen. Glaubensheuchelei und einzelne heuchlerische Verhaltensweisen sind ebenfalls zu unterscheiden.", "Führt jede Sünde automatisch zum Unglauben?", "Nein", "Ja", "Al-ʿAqīdah al-Wāsiṭiyyah, Abschnitt über Iman"], ["Aufrichtige Umkehr", "Reue bedeutet mehr als eine gesprochene Bitte um Vergebung. Sie umfasst das Bedauern, das Aufgeben des Fehlverhaltens und den Entschluss zur Besserung. Bei verletzten Rechten anderer Menschen gehört auch deren Wiederherstellung dazu.", "Was gehört zur aufrichtigen Reue?", "Die Sünde aufgeben und bedauern", "Die Sünde bewusst fortsetzen und rechtfertigen", "Quran 39:53"], ["Religiöse Neuerung und Alltag", "Die Überlieferung über zurückgewiesene Neuerungen betrifft Angelegenheiten, die ohne Grundlage in die Religion eingeführt werden. Neue technische Hilfsmittel sind nicht allein aufgrund ihrer Neuheit religiöse Neuerungen. Bei konkreten religiösen Praktiken sind Belege und Definitionen zu prüfen.", "Ist jede technische Neuerung automatisch eine religiöse Bidʿah?", "Nein", "Ja", "Al-Arbaʿīn an-Nawawiyyah, Hadith 5; Bukhari 2697; Muslim 1718"], ["Methodische Wiederholung", "Beim Studium sind Offenbarungstext, Gelehrtenkommentar und eigene Schlussfolgerung auseinanderzuhalten. Die klassischen Werke dienen als geordnete Studiengrundlagen. Ihre konkreten Aussagen müssen anhand einer bestimmten Ausgabe geprüft werden, bevor sie als Zitate übernommen werden.", "Wie geht man mit ungeprüften Gelehrtenzitaten um?", "Nicht als gesicherte Zitate ausgeben", "Ohne Prüfung übernehmen", "Thalāthat al-Uṣūl; Al-ʿAqīdah al-Wāsiṭiyyah"]];
+
+aqidaExpansion.forEach((entry,i)=>{
+ const d=lessonDetails["aqida-"+i];
+ d.sections.push([entry[0],entry[1]]);
+ d.studyNote=entry[5];
+});
+function aqidaSpecificQuiz(index){
+ const e=aqidaExpansion[index];
+ const answers=index%2?[[e[4],false],[e[3],true]]:[[e[3],true],[e[4],false]];
+ return "<div class='lesson-section'><h3>Vertiefungsfrage</h3><div class='quiz-question'><p>"+e[2]+"</p>"+answers.map(a=>"<button class='lesson-button' onclick='quizFeedback(this,"+a[1]+")'>"+a[0]+"</button>").join("")+"<p class='feedback'></p></div><p class='small'>Thematischer Studienhinweis: "+e[5]+". Die Ergänzung ist eine didaktische Erklärung, kein geprüftes wörtliches Sharh-Zitat.</p></div>";
+}
+
+function genericDetail(course,index){
+const item=course.lessons[index];
+return {
+ intro:item[1],
+ sections:[
+ ["Grundverständnis",item[1]+" Dieses Thema gehört zu den grundlegenden Kenntnissen des Lernbereichs. Ziel ist es, die wichtigsten Begriffe zu verstehen und sie in ihrem Zusammenhang einzuordnen."],
+ ["Wichtige Lernpunkte","Arbeite die Definitionen, die zentralen Unterscheidungen und die jeweiligen Belege sorgfältig durch. Unterscheide zwischen einem ausdrücklich überlieferten Text, einer Erklärung eines Gelehrten und einer späteren systematischen Einordnung."],
+ ["Wissenschaftliche Sorgfalt","Bei diesem Thema ist es wichtig, den Kontext zu berücksichtigen und keine Aussagen zu treffen, die über die vorhandenen Belege hinausgehen. Vertiefende Einzelheiten werden in weiterführenden Lektionen behandelt."]
+ ]
+};
+}
+
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(page)page.classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ if(id==="academy")renderAcademy();
+ if(id==="quiz")renderGeneralQuiz();
+ window.scrollTo(0,0);
+}
+
+function completed(){
+ try{return JSON.parse(localStorage.getItem("islamAcademyDone")||"[]")}catch(e){return []}
+}
+function saveDone(id){
+ const list=completed();
+ if(!list.includes(id)){
+  list.push(id);
+  localStorage.setItem("islamAcademyDone",JSON.stringify(list));
+ }
+ updateProgress();
+}
+function totalLessons(){
+ return courses.reduce((sum,c)=>sum+c.lessons.length,0);
+}
+function updateProgress(){
+ const count=completed().length;
+ const total=totalLessons();
+ const percent=Math.round(count/total*100);
+ const t=document.getElementById("progressText");
+ const p=document.getElementById("progressPercent");
+ const b=document.getElementById("progressBar");
+ const h=document.getElementById("progressHint");
+ if(t)t.textContent=count+" von "+total+" Lektionen abgeschlossen";
+ if(p)p.textContent=percent+" %";
+ if(b)b.style.width=percent+"%";
+ if(h)h.textContent=count===0?"Beginne mit deiner ersten Lektion. Dein Fortschritt wird auf diesem Gerät gespeichert.":count===total?"Du hast alle angelegten Lektionen abgeschlossen.": "Du hast bereits "+count+" Lektionen abgeschlossen. Mach in deinem Tempo weiter.";
+}
+
+function renderAcademy(){
+ const root=document.getElementById("courseList");
+ if(!root)return;
+ const q=(document.getElementById("lessonSearch")?.value||"").toLowerCase();
+ const done=completed();
+ root.innerHTML="";
+ courses.forEach(course=>{
+  const matching=course.lessons.map((l,i)=>({l,i})).filter(x=>(course.name+" "+x.l[0]+" "+x.l[1]).toLowerCase().includes(q));
+  if(!matching.length)return;
+  const box=document.createElement("div");
+  box.className="card";
+  const head=document.createElement("div");
+  head.innerHTML="<h3>"+course.name+"</h3><p class='small'>"+course.desc+"</p><p class='small'>"+matching.filter(x=>done.includes(course.id+"-"+x.i)).length+" von "+matching.length+" angezeigten Lektionen abgeschlossen</p>";
+  const list=document.createElement("div");
+  list.className="lesson-list";
+  matching.forEach(({l,i})=>{
+   const id=course.id+"-"+i;
+   const item=document.createElement("div");
+   item.className="lesson-item";
+   item.innerHTML="<strong>"+(done.includes(id)?"✓ ":"")+l[0]+"</strong><span>"+l[1]+"</span>";
+   if(done.includes(id))item.classList.add("done");
+   item.onclick=()=>openLesson(course.id,i);
+   list.appendChild(item);
+  });
+  box.appendChild(head);box.appendChild(list);root.appendChild(box);
+ });
+}
+
+function getStudyReferences(courseId,index){
+ if(courseId==="aqida"){
+  if(index<=1) return [
+   "Al-Arbaʿīn an-Nawawiyyah – ausgewählte Grundhadithe; Hadithtexte werden in der Akademie nur verwendet, wenn sie zusätzlich in Sahih al-Bukhari oder Sahih Muslim belegt sind.",
+   "Thalāthat al-Uṣūl – Einführung in die drei Grundlagen: Allah kennen, den Islam kennen und den Propheten ﷺ kennen."
+  ];
+  if(index<=3) return [
+   "Thalāthat al-Uṣūl – Grundlagen von Tauhid, Prophetenschaft und Religion.",
+   "Al-Qawāʿid al-Arbaʿ – vier grundlegende Regeln zum Verständnis von Tawhid und Schirk; mit sorgfältiger Erklärung und Kontext.",
+   "Al-Arbaʿīn an-Nawawiyyah – ergänzende Themen nach Prüfung der jeweiligen Überlieferung in Bukhari oder Muslim."
+  ];
+  if(index<=7) return [
+   "Kitāb at-Tawḥīd – Haupttext mit einem qualifizierten Sharḥ.",
+   "Al-Qawāʿid al-Arbaʿ – ergänzende Systematisierung der Tawhid-Themen.",
+   "Al-ʿAqīdah al-Wāsiṭiyyah – besonders für die Namen und Eigenschaften Allahs; mit Sharḥ.",
+   "Nawāqiḍ al-Islām – als fortgeschrittenes Thema, mit ausführlicher Kontextualisierung und ohne eigenmächtige Urteile über Personen."
+  ];
+  if(index<=14) return [
+   "Al-ʿAqīdah al-Wāsiṭiyyah – mit Sharḥ als systematische Grundlage der sunnitischen Glaubenslehre.",
+   "Sharḥ Iʿtiqād ar-Rāzīyayn – ergänzende frühe Glaubensüberlieferungen; genaue Ausgabe und Zuschreibung werden bei der Ausarbeitung angegeben.",
+   "Kitāb as-Sunnah von ʿAbdullāh ibn Aḥmad – ergänzende frühe Überlieferungen zur Sunnah; alternativ kann das Werk von Ḥarb ibn Ismāʿīl al-Kirmānī herangezogen werden."
+  ];
+  return [
+   "Thalāthat al-Uṣūl und Al-Qawāʿid al-Arbaʿ – Wiederholung der Grundlagen.",
+   "Al-ʿAqīdah al-Wāsiṭiyyah mit Sharḥ – Vertiefung und Wiederholung.",
+   "Kitāb as-Sunnah von ʿAbdullāh ibn Aḥmad oder Ḥarb ibn Ismāʿīl – ausgewählte Kapitel mit Quellenprüfung."
+  ];
+ }
+ if(courseId==="fiqh") return [
+  "Akhṣar al-Mukhtaṣarāt – kompakter Einstieg in den hanbalitischen Fiqh.",
+  "Zād al-Mustaqniʿ – weiterführender hanbalitischer Fiqh-Text; mit verlässlichem Sharḥ und Belegprüfung."
+ ];
+ if(courseId==="hadith") return [
+  "Sahih al-Bukhari und Sahih Muslim – die in dieser Akademie zugelassenen Hadithsammlungen.",
+  "Al-Arbaʿīn an-Nawawiyyah kann als thematischer Studienplan dienen; Hadithe aus anderen Sammlungen werden hier nicht als Beleg zitiert."
+ ];
+ return [];
+}
+
+function openLesson(courseId,index){
+ const course=courses.find(c=>c.id===courseId);
+ if(!course)return;
+ const detail=lessonDetails[courseId+"-"+index]||genericDetail(course,index);
+ const id=courseId+"-"+index;
+ const root=document.getElementById("lessonContent");
+ let html="<div class='lesson-header'><span class='tag'>"+course.name+"</span><h2>"+course.lessons[index][0]+"</h2><p>"+detail.intro+"</p></div>";
+ detail.sections.forEach(s=>{
+  html+="<div class='lesson-section'><h3>"+s[0]+"</h3><p>"+s[1]+"</p></div>";
+ });
+ if(detail.verse){
+  const v=detail.verse;
+  const qurl="https://quran.com/"+v[2].replace(":","/");
+  const tafurl="https://quran.com/"+v[2].replace(":","/")+"/tafsirs/en-tafisr-ibn-kathir";
+  html+="<div class='lesson-section'><h3>Quranbeleg</h3><div class='verse'><div class='arabic'>"+v[0]+"</div><p>„"+v[1]+"“</p><p class='source'>Quran "+v[2]+"</p><a class='taf-link' href='"+qurl+"' target='_blank'>Vers auf Quran.com ↗</a></div>";
+  html+="<p class='small'>Der Tafsir Ibn Kathir zu diesem Vers kann über Quran.com aufgerufen werden. Eine konkrete deutsche Tafsir-Wiedergabe wird nur dort ergänzt, wo der Inhalt der verwendeten Fassung geprüft wurde.</p><a class='taf-link' href='"+tafurl+"' target='_blank'>Tafsir Ibn Kathir öffnen ↗</a></div>";
+ }
+ if(detail.hadith){
+  html+="<div class='lesson-section'><h3>Hadithbeleg</h3><div class='verse'><p>"+(detail.hadithText||"Diese Überlieferung gehört zu den für das Thema relevanten Belegen.")+"</p><p class='source'>"+detail.hadith+"</p></div><p class='small'>Die Hadithangabe verweist ausschließlich auf Sahih al-Bukhari und/oder Sahih Muslim. Für die vollständige arabische Fassung und den Wortlaut bitte die jeweilige Sammlung öffnen.</p></div>";
+ }
+ const studyRefs=getStudyReferences(courseId,index);
+ if(studyRefs.length){
+  html+="<div class='lesson-section'><h3>Empfohlene Studiengrundlagen</h3><ul>";
+  studyRefs.forEach(ref=>{html+="<li>"+ref+"</li>";});
+  html+="</ul><p class='small'>Die Werke werden schrittweise und kapitelbezogen eingesetzt. Die Akademie ersetzt keinen Unterricht bei qualifizierten Lehrern; bei komplexen Fragen werden Sharḥ, Überlieferungsstatus und Kontext geprüft.</p></div>";
+ }
+ if(courseId==="aqida") html+=aqidaSpecificQuiz(index);
+ html+="<div class='lesson-section'><h3>Zusammenfassung</h3><p>"+detail.intro+"</p><p>Merke dir die zentralen Begriffe und prüfe, ob du die wichtigsten Unterschiede erklären kannst. Lies die Belege im Zusammenhang und unterscheide zwischen dem Wortlaut der Offenbarung und der Erklärung eines Gelehrten.</p></div>";
+ html+="<div class='lesson-section'><h3>Wiederholungsfragen</h3><div class='quiz-question'><p>Was ist das wichtigste Ziel dieser Lektion?</p><button class='lesson-button' onclick='quizFeedback(this,true)'>Das Thema verstehen und seine Grundlagen korrekt einordnen.</button><button class='lesson-button' onclick='quizFeedback(this,false)'>Einzelne Begriffe auswendig sagen, ohne sie zu verstehen.</button><p class='feedback'></p></div><div class='quiz-question'><p>Wie sollen Quellen behandelt werden?</p><button class='lesson-button' onclick='quizFeedback(this,true)'>Belege, Gelehrtenkommentare und eigene Schlussfolgerungen unterscheiden.</button><button class='lesson-button' onclick='quizFeedback(this,false)'>Ungeprüfte Aussagen als wörtliche Zitate ausgeben.</button><p class='feedback'></p></div></div>";
+ html+="<button class='action' onclick='markLesson(\""+id+"\")'>Lektion als abgeschlossen markieren</button> ";
+ html+="<button class='action' onclick='academyBack()'>Zurück</button>";
+ root.innerHTML=html;
+ showPage("lesson");
+}
+
+function markLesson(id){
+ saveDone(id);
+ alert("Dein Lernfortschritt wurde gespeichert.");
+}
+function quizFeedback(button,correct){
+ const feedback=button.parentElement.querySelector(".feedback");
+ feedback.textContent=correct?"Richtig! Gut verstanden.":"Das ist nicht richtig. Lies den Abschnitt noch einmal.";
+}
+function renderGeneralQuiz(){
+ const root=document.getElementById("generalQuiz");
+ if(!root||root.dataset.ready)return;
+ const questions=[
+ ["Wie viele Säulen hat der Islam?",["Sechs","Fünf","Sieben"],1],
+ ["Wie viele Säulen des Iman werden im Hadith von Jibril genannt?",["Fünf","Sechs","Sieben"],1],
+ ["Was bedeutet Tawhid al-Uluhiyyah?",["Allah allein anzubeten","Nur an Engel zu glauben","Die Geschichte der Propheten"],0],
+ ["Welche Hadithsammlungen werden als Hadithquellen dieser Akademie verwendet?",["Alle bekannten Sammlungen","Nur Sahih al-Bukhari und Sahih Muslim","Nur spätere Sammlungen"],1],
+ ["Was bedeutet Ihsan im Hadith von Jibril?",["Reichtum zu besitzen","Allah zu dienen, als ob man Ihn sähe","Nur äußerliche Handlungen auszuführen"],1]
+ ];
+ questions.forEach((q,i)=>{
+  const box=document.createElement("div");box.className="quiz-question";
+  const title=document.createElement("p");title.innerHTML="<b>Frage "+(i+1)+":</b> "+q[0];box.appendChild(title);
+  q[1].forEach((a,j)=>{
+   const b=document.createElement("button");b.className="lesson-button";b.textContent=a;
+   b.onclick=()=>{box.querySelector(".feedback").textContent=j===q[2]?"Richtig!":"Leider nicht richtig. Versuche es noch einmal.";};
+   box.appendChild(b);
+  });
+  const f=document.createElement("p");f.className="feedback";box.appendChild(f);root.appendChild(box);
+ });
+ root.dataset.ready="1";
+}
+
+/* ==========================================
+   QURAN-LESER
+   ========================================== */
+
+const QURAN_API = "https://api.alquran.cloud/v1";
+const QURAN_PROGRESS_KEY = "islamAcademyQuranProgress";
+
+let quranSurahs = [];
+let currentSurah = null;
+let currentVerses = [];
+let quranAudioEditions = [];
+let activeAudioButton = null;
+
+function getQuranProgress(){
+  try{
+    return JSON.parse(localStorage.getItem(QURAN_PROGRESS_KEY)) || {
+      surah:1,
+      ayah:1,
+      read:[]
+    };
+  }catch(e){
+    return {surah:1,ayah:1,read:[]};
+  }
+}
+
+function saveQuranProgress(data){
+  localStorage.setItem(QURAN_PROGRESS_KEY,JSON.stringify(data));
+  updateQuranProgress();
+}
+
+function updateQuranProgress(){
+  const progress=getQuranProgress();
+  const total=6236;
+  const count=progress.read.length;
+  const percent=Math.round(count/total*100);
+
+  const text=document.getElementById("quranProgressText");
+  const percentage=document.getElementById("quranProgressPercent");
+  const bar=document.getElementById("quranProgressBar");
+  const last=document.getElementById("quranLastRead");
+
+  if(text)text.textContent=count+" von 6.236 Versen gelesen";
+  if(percentage)percentage.textContent=percent+" %";
+  if(bar)bar.style.width=percent+"%";
+
+  if(last){
+    last.textContent="Zuletzt gelesen: Sure "+progress.surah+", Vers "+progress.ayah;
+  }
+}
+
+async function loadSurahList(){
+  const select=document.getElementById("surahSelect");
+  if(!select)return;
+
+  try{
+    const response=await fetch(QURAN_API+"/surah");
+    if(!response.ok)throw new Error("Surenliste konnte nicht geladen werden.");
+
+    const result=await response.json();
+    quranSurahs=result.data;
+
+    select.innerHTML="";
+
+    quranSurahs.forEach(surah=>{
+      const option=document.createElement("option");
+      option.value=surah.number;
+      option.textContent=
+        surah.number+". "+surah.englishName+" – "+surah.name;
+      select.appendChild(option);
+    });
+
+    const progress=getQuranProgress();
+    select.value=String(progress.surah||1);
+
+    await loadSurah(select.value);
+    updateQuranProgress();
+
+  }catch(error){
+    select.innerHTML='<option value="">Fehler beim Laden</option>';
+    document.getElementById("quranVerses").innerHTML=
+      '<p class="quran-loading">Die Quran-Daten konnten nicht geladen werden. Bitte überprüfe deine Internetverbindung und lade die Seite erneut.</p>';
+    console.error(error);
+  }
+}
+
+async function loadSurah(number){
+  if(!number)return;
+
+  const root=document.getElementById("quranVerses");
+  const heading=document.getElementById("surahHeading");
+
+  root.innerHTML='<div class="quran-loading">Die Sure wird geladen ...</div>';
+
+  try{
+    /*
+      Die drei Ausgaben:
+      quran-uthmani = arabischer Originaltext
+      de.bubenheim = deutsche Bedeutungsübersetzung
+      en.transliteration = lateinische Umschrift
+    */
+    const url=QURAN_API+
+      "/surah/"+number+
+      "/editions/quran-uthmani,de.bubenheim,en.transliteration";
+
+    const response=await fetch(url);
+    if(!response.ok)throw new Error("Sure konnte nicht geladen werden.");
+
+    const result=await response.json();
+
+    if(!result.data||result.data.length<3){
+      throw new Error("Die drei Textausgaben wurden nicht vollständig geliefert.");
+    }
+
+    const arabic=result.data[0];
+    const german=result.data[1];
+    const transliteration=result.data[2];
+
+    currentSurah=arabic;
+    currentVerses=arabic.ayahs.map((ayah,index)=>({
+      number:ayah.numberInSurah,
+      globalNumber:ayah.number,
+      arabic:ayah.text,
+      german:german.ayahs[index]?.text||"",
+      transliteration:transliteration.ayahs[index]?.text||""
+    }));
+
+    const surahInfo=quranSurahs.find(s=>s.number===Number(number));
+
+    heading.innerHTML=
+      "<h3>"+arabic.name+" – "+arabic.englishName+"</h3>"+
+      "<p>"+arabic.englishNameTranslation+
+      " · "+arabic.numberOfAyahs+" Verse · "+
+      arabic.revelationType+"</p>";
+
+    const progress=getQuranProgress();
+    progress.surah=Number(number);
+    saveQuranProgress(progress);
+
+    renderVerses(currentVerses);
+
+    document.getElementById("verseSearch").value="";
+    document.getElementById("surahSelect").value=String(number);
+
+  }catch(error){
+    root.innerHTML=
+      '<p class="quran-loading">Beim Laden ist ein Fehler aufgetreten. Bitte versuche es erneut.</p>';
+    console.error(error);
+  }
+}
+
+function renderVerses(verses){
+  const root=document.getElementById("quranVerses");
+  const progress=getQuranProgress();
+
+  root.innerHTML="";
+
+  verses.forEach(verse=>{
+    const key=currentSurah.number+":"+verse.number;
+    const isRead=progress.read.includes(key);
+
+    const card=document.createElement("div");
+    card.className="quran-verse"+(isRead?" read":"");
+    card.dataset.verse=verse.number;
+
+    const top=document.createElement("div");
+    top.className="quran-verse-top";
+
+    const number=document.createElement("div");
+    number.className="quran-number";
+    number.textContent="Vers "+verse.number;
+
+    const playButton=document.createElement("button");
+    playButton.className="quran-play-button";
+    playButton.type="button";
+    playButton.textContent="▶ Anhören";
+    playButton.setAttribute("aria-label","Vers "+verse.number+" abspielen");
+    playButton.onclick=()=>playQuranAyah(verse,playButton);
+    top.appendChild(number);
+    top.appendChild(playButton);
+
+    const arabic=document.createElement("div");
+    arabic.className="quran-arabic";
+    arabic.textContent=verse.arabic;
+
+    const translit=document.createElement("div");
+    translit.className="quran-translit";
+    translit.textContent=verse.transliteration||"Keine Umschrift verfügbar.";
+
+    const german=document.createElement("div");
+    german.className="quran-german";
+    german.textContent=cleanQuranText(verse.german);
+
+    const source=document.createElement("div");
+    source.className="quran-status";
+    source.textContent="Sure "+currentSurah.number+":"+verse.number+
+      " · Übersetzung: Bubenheim und Elyas";
+
+    const button=document.createElement("button");
+    button.className="action";
+    button.textContent=isRead?"✓ Gelesen":"Als gelesen markieren";
+
+    button.onclick=()=>{
+      toggleVerseRead(key,card,button);
+    };
+
+    card.appendChild(top);
+    card.appendChild(arabic);
+    card.appendChild(translit);
+    card.appendChild(german);
+    card.appendChild(source);
+    card.appendChild(button);
+
+    root.appendChild(card);
+  });
+}
+
+async function loadQuranAudioEditions(){
+  const select=document.getElementById("quranReciter");
+  if(!select)return;
+  try{
+    const response=await fetch(QURAN_API+"/edition?format=audio&language=ar&type=versebyverse");
+    if(!response.ok)throw new Error("Rezitatorenliste konnte nicht geladen werden.");
+    const result=await response.json();
+    quranAudioEditions=Array.isArray(result.data)?result.data:[];
+    if(!quranAudioEditions.length)throw new Error("Keine Ayah-Rezitationen gefunden.");
+    select.innerHTML="";
+    quranAudioEditions.forEach(edition=>{
+      const option=document.createElement("option");
+      option.value=edition.identifier;
+      option.textContent=edition.englishName||edition.name||edition.identifier;
+      select.appendChild(option);
+    });
+    select.value=quranAudioEditions.some(item=>item.identifier==="ar.alafasy")?"ar.alafasy":quranAudioEditions[0].identifier;
+    const status=document.getElementById("quranAudioStatus");
+    if(status)status.textContent=""+quranAudioEditions.length+" Rezitatoren verfügbar · Wähle eine Ayah zum Abspielen.";
+  }catch(error){
+    console.error(error);
+    select.innerHTML='<option value="ar.alafasy">Mishary Rashid Alafasy</option>';
+    const status=document.getElementById("quranAudioStatus");
+    if(status)status.textContent="Die Rezitatorenliste konnte nicht geladen werden. Alafasy ist als Standard ausgewählt; die Wiedergabe benötigt eine Internetverbindung.";
+  }
+}
+
+function changeQuranReciter(){
+  const player=document.getElementById("quranAudioPlayer");
+  const status=document.getElementById("quranAudioStatus");
+  if(player){player.pause();player.removeAttribute("src");player.load();}
+  if(activeAudioButton){activeAudioButton.textContent="▶ Anhören";activeAudioButton.disabled=false;activeAudioButton=null;}
+  if(status)status.textContent="Rezitator geändert. Wähle eine Ayah zum Abspielen.";
+}
+
+async function playQuranAyah(verse,button){
+  const player=document.getElementById("quranAudioPlayer");
+  const select=document.getElementById("quranReciter");
+  const status=document.getElementById("quranAudioStatus");
+  if(!player||!select||!verse.globalNumber)return;
+  if(activeAudioButton&&activeAudioButton!==button){
+    activeAudioButton.textContent="▶ Anhören";
+    activeAudioButton.disabled=false;
+  }
+  activeAudioButton=button;
+  button.disabled=true;
+  button.textContent="Lädt …";
+  const edition=select.value||"ar.alafasy";
+  const audioUrl="https://cdn.islamic.network/quran/audio/128/"+encodeURIComponent(edition)+"/"+verse.globalNumber+".mp3";
+  try{
+    player.pause();
+    player.src=audioUrl;
+    player.load();
+    player.currentTime=0;
+    await player.play();
+    button.disabled=false;
+    button.textContent="▶ Läuft";
+    if(status)status.textContent="Wiedergabe: "+(select.options[select.selectedIndex]?.textContent||edition)+" · Sure "+currentSurah.number+", Vers "+verse.number;
+  }catch(error){
+    button.disabled=false;
+    button.textContent="▶ Erneut versuchen";
+    if(status)status.textContent="Dieser Vers konnte gerade nicht abgespielt werden. Bitte prüfe deine Internetverbindung oder wähle einen anderen Rezitator.";
+    console.error(error);
+  }
+  player.onended=()=>{
+    if(activeAudioButton===button){button.textContent="▶ Anhören";button.disabled=false;activeAudioButton=null;}
+    if(status)status.textContent="Vers beendet. Du kannst den nächsten Vers auswählen.";
+  };
+  player.onpause=()=>{
+    if(activeAudioButton===button&&!player.ended){button.textContent="▶ Anhören";button.disabled=false;}
+  };
+}
+
+function cleanQuranText(text){
+  const element=document.createElement("div");
+  element.innerHTML=text||"";
+  return element.textContent||element.innerText||"";
+}
+
+function toggleVerseRead(key,card,button){
+  const progress=getQuranProgress();
+  const index=progress.read.indexOf(key);
+
+  if(index>=0){
+    progress.read.splice(index,1);
+    card.classList.remove("read");
+    button.textContent="Als gelesen markieren";
+  }else{
+    progress.read.push(key);
+    card.classList.add("read");
+    button.textContent="✓ Gelesen";
+  }
+
+  if(currentSurah){
+    progress.surah=currentSurah.number;
+  }
+
+  const verse=Number(key.split(":")[1]);
+  progress.ayah=verse;
+
+  saveQuranProgress(progress);
+}
+
+function markCurrentSurah(){
+  if(!currentSurah)return;
+
+  const progress=getQuranProgress();
+
+  currentVerses.forEach(verse=>{
+    const key=currentSurah.number+":"+verse.number;
+    if(!progress.read.includes(key)){
+      progress.read.push(key);
+    }
+  });
+
+  progress.surah=currentSurah.number;
+  progress.ayah=currentSurah.numberOfAyahs;
+
+  saveQuranProgress(progress);
+  renderVerses(currentVerses);
+}
+
+function resumeQuran(){
+  const progress=getQuranProgress();
+
+  showPage("quranReader");
+
+  const select=document.getElementById("surahSelect");
+
+  if(select&&select.options.length){
+    loadSurah(progress.surah||1).then(()=>{
+      const target=document.querySelector(
+        '.quran-verse[data-verse="'+(progress.ayah||1)+'"]'
+      );
+      if(target){
+        target.scrollIntoView({behavior:"smooth",block:"center"});
+      }
+    });
+  }
+}
+
+function previousSurah(){
+  if(!currentSurah||currentSurah.number<=1)return;
+  loadSurah(currentSurah.number-1);
+}
+
+function nextSurah(){
+  if(!currentSurah||currentSurah.number>=114)return;
+  loadSurah(currentSurah.number+1);
+}
+
+function filterSurahs(){
+  const query=document.getElementById("quranSearch").value.toLowerCase();
+  const select=document.getElementById("surahSelect");
+
+  Array.from(select.options).forEach(option=>{
+    option.hidden=!option.textContent.toLowerCase().includes(query);
+  });
+}
+
+function filterVerses(){
+  const query=document.getElementById("verseSearch").value.toLowerCase();
+
+  const filtered=currentVerses.filter(verse=>
+    String(verse.number).includes(query)||
+    verse.german.toLowerCase().includes(query)||
+    verse.transliteration.toLowerCase().includes(query)
+  );
+
+  renderVerses(filtered);
+}
+
+/* Quran-Leser automatisch initialisieren */
+
+document.addEventListener("DOMContentLoaded",()=>{
+  updateProgress();
+  renderAcademy();
+  updateQuranProgress();
+  loadQuranAudioEditions();
+  loadSurahList();
+});
+
+const navStack=[];
+let restoring=false, opening=false, activeLesson=null;
+const oldPage=showPage, oldLesson=openLesson, oldSurah=loadSurah;
+function snapshot(){
+ return {page:document.querySelector(".page.active")?.id||"home",book:document.getElementById("bookStudy").dataset.book,lesson:activeLesson,surah:currentSurah?.number||null,y:window.scrollY,search:document.getElementById("lessonSearch").value,verse:document.getElementById("verseSearch").value};
+}
+function backState(){document.getElementById("academyBack").disabled=!navStack.length;}
+function rememberScreen(){if(!restoring){navStack.push(snapshot());backState();}}
+showPage=function(id,button){
+ if(!opening&&!restoring&&snapshot().page!==id)rememberScreen();
+ oldPage(id,button||document.querySelector('nav button[data-page="'+id+'"]'));
+ if(id==="tools")renderTools();
+ if(id==="home")refreshHome();
+ backState();
+};
+openLesson=function(c,i){
+ if(!restoring)rememberScreen();
+ activeLesson=[c,i];opening=true;
+ try{oldLesson(c,i);addLessonTools(c,i);}finally{opening=false;}
+};
+loadSurah=async function(n){
+ if(!restoring&&snapshot().page==="quranReader"&&currentSurah?.number&&Number(n)!==currentSurah.number)rememberScreen();
+ await oldSurah(n);
+};
+async function academyBack(){
+ const state=navStack.pop();if(!state)return;
+ restoring=true;
+ try{
+ document.getElementById("lessonSearch").value=state.search;
+ if(state.page==="lesson"&&state.lesson)openLesson(...state.lesson);
+ else if(state.page==="bookStudy"&&state.book!==undefined)openBook(Number(state.book));
+ else showPage(state.page);
+ if(state.page==="quranReader"&&state.surah&&currentSurah?.number!==state.surah)await loadSurah(state.surah);
+ if(state.page==="quranReader"){document.getElementById("verseSearch").value=state.verse;if(currentSurah)filterVerses();}
+ requestAnimationFrame(()=>window.scrollTo(0,state.y));
+ }finally{restoring=false;backState();}
+}
+const storageKey="islamAcademyToolsV2";
+function getTools(){try{return JSON.parse(localStorage.getItem(storageKey))||{notes:{},favorites:[],scores:[]};}catch(e){return {notes:{},favorites:[],scores:[]};}}
+function setTools(t){localStorage.setItem(storageKey,JSON.stringify(t));}
+function esc(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function addLessonTools(c,i){
+ const id=c+"-"+i,t=getTools(),el=document.createElement("div");
+ el.className="card";
+ el.innerHTML='<h3>Meine Lernunterlagen</h3><button class="action" id="favLesson"></button><label for="lessonNote">Persönliche Notiz</label><textarea class="search" id="lessonNote" rows="5"></textarea><p class="small">Notizen werden automatisch lokal gespeichert.</p>';
+ document.getElementById("lessonContent").append(el);
+ const b=el.querySelector("button"),n=el.querySelector("textarea");
+ function label(){b.textContent=getTools().favorites.includes(id)?"★ Favorit entfernen":"☆ Als Favorit speichern";}
+ label();n.value=t.notes[id]||"";
+ b.onclick=()=>{const t=getTools();t.favorites=t.favorites.includes(id)?t.favorites.filter(x=>x!==id):[...t.favorites,id];setTools(t);label();};
+ n.oninput=()=>{const t=getTools();t.notes[id]=n.value;setTools(t);};
+}
+function lessonName(id){const [c,i]=id.split("-");return courses.find(x=>x.id===c)?.lessons[Number(i)]?.[0]||id;}
+function jumpLesson(id){const [c,i]=id.split("-");openLesson(c,Number(i));}
+const books=[
+["Al-Arbaʿīn an-Nawawiyyah","Grundhadithe; hier nur Belege aus Bukhari und Muslim","aqida",1],
+["Thalāthat al-Uṣūl","Die drei Grundlagen","aqida",0],
+["Al-Qawāʿid al-Arbaʿ","Tawhid und Schirk","aqida",4],
+["Nawāqiḍ al-Islām","Fortgeschrittene Glaubensfragen","aqida",14],
+["Kitāb at-Tawḥīd","Anbetung und Tawhid","aqida",5],
+["Al-ʿAqīdah al-Wāsiṭiyyah","Glaubenslehre","aqida",6],
+["Sharḥ Iʿtiqād ar-Rāzīyayn","Frühe Glaubenslehre; Ausgabe noch festzulegen","aqida",17],
+["Kitāb as-Sunnah – ʿAbdullāh ibn Aḥmad","Sunnah und Glaubenslehre","aqida",16],
+["Akhṣar al-Mukhtaṣarāt","Hanbalitischer Fiqh","fiqh",0],
+["Zād al-Mustaqniʿ","Weiterführender hanbalitischer Fiqh","fiqh",0]];
+function renderTools(){
+ const t=getTools();
+ document.getElementById("libraryList").innerHTML=books.map(b=>`<div class="tile"><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p><button class="action" onclick="openLesson('${b[2]}',${b[3]})">Passende Lektion</button></div>`).join("");
+ document.getElementById("savedItems").innerHTML=[...new Set([...t.favorites,...Object.keys(t.notes).filter(k=>t.notes[k])])].map(id=>`<div class="card"><button class="action" data-id="${esc(id)}" onclick="jumpLesson(this.dataset.id)">${esc(lessonName(id))}</button><p style="white-space:pre-wrap">${esc(t.notes[id]||"")}</p></div>`).join("")||"<p>Noch keine Notizen oder Favoriten.</p>";
+ document.getElementById("scoreHistory").textContent=t.scores.map(x=>x.score+" / "+x.total).join(" · ")||"Noch keine Prüfungen.";
+ renderFlash();globalSearch();
+}
+let flashIndex=0;
+function renderFlash(){
+ const e=aqidaExpansion[flashIndex];
+ document.getElementById("flashQuestion").textContent=e[2];
+ document.getElementById("flashAnswer").textContent=e[3];
+ document.getElementById("flashAnswer").hidden=true;
+ document.getElementById("flashCount").textContent=(flashIndex+1)+" / "+aqidaExpansion.length;
+}
+function nextFlash(){flashIndex=(flashIndex+1)%aqidaExpansion.length;renderFlash();}
+function globalSearch(){
+ const q=document.getElementById("globalQuery").value.trim().toLowerCase();
+ const results=[];
+ if(q)courses.forEach(c=>c.lessons.forEach((l,i)=>{const d=lessonDetails[c.id+"-"+i];if((c.name+" "+l.join(" ")+" "+JSON.stringify(d||{})).toLowerCase().includes(q))results.push(`<button class="action" onclick="openLesson('${c.id}',${i})">${esc(l[0])}</button>`);}));
+ document.getElementById("globalResults").innerHTML=q?(results.join("")||"Keine Treffer."):"Suche in den vorhandenen Lektionen.";
+}
+function startExam(){
+ document.getElementById("examForm").innerHTML=aqidaExpansion.map((e,i)=>`<div class="quiz-question"><p>${i+1}. ${esc(e[2])}</p>${(i%2?[e[4],e[3]]:[e[3],e[4]]).map(a=>`<label style="display:block;padding:7px"><input type="radio" name="exam${i}" value="${a===e[3]?1:0}" required> ${esc(a)}</label>`).join("")}</div>`).join("")+'<button class="action" type="submit">Prüfung auswerten</button>';
+ document.getElementById("examResult").textContent="";
+}
+function finishExam(event){
+ event.preventDefault();const f=new FormData(event.target);
+ const wrong=aqidaExpansion.map((e,i)=>({e,i})).filter(x=>f.get("exam"+x.i)!=="1");
+ const score=aqidaExpansion.length-wrong.length,t=getTools();
+ t.scores.push({score,total:aqidaExpansion.length,date:new Date().toISOString()});setTools(t);
+ document.getElementById("examResult").textContent=score+" / "+aqidaExpansion.length+" – "+(score>=15?"Bestanden":"Noch üben")+(wrong.length?" | Wiederholen: "+wrong.map(x=>x.e[2]+" → "+x.e[3]).join(" · "):"");
+ document.getElementById("scoreHistory").textContent=t.scores.map(x=>x.score+" / "+x.total).join(" · ");
+}
+function refreshHome(){
+ const t=getTools();document.getElementById("newStats").textContent=completed().length+" abgeschlossene Lektionen · "+t.favorites.length+" Favoriten · "+Object.keys(t.notes).filter(k=>t.notes[k]).length+" Notizen";
+}
+function exportLearning(){
+ const keys=["islamAcademyDone","islamAcademyQuranProgress",storageKey,"islamAcademyFiqhUnits","islamAcademyExtraUnits","islamAcademyHadithReader"];
+ const blob=new Blob([JSON.stringify(Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Islam-Academy-Sicherung.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function importLearning(input){
+ try{const d=JSON.parse(await input.files[0].text());const keys=["islamAcademyDone","islamAcademyQuranProgress",storageKey,"islamAcademyFiqhUnits","islamAcademyExtraUnits","islamAcademyHadithReader"];
+ if(!("islamAcademyHadithReader" in d))d.islamAcademyHadithReader=null;
+ if(!("islamAcademyExtraUnits" in d))d.islamAcademyExtraUnits=null;
+ if(!("islamAcademyFiqhUnits" in d))d.islamAcademyFiqhUnits=null;
+ if(!keys.every(k=>k in d&&(d[k]===null||typeof d[k]==="string")))throw Error();
+ keys.forEach(k=>{if(d[k]!==null)JSON.parse(d[k]);});
+ if(!confirm("Gespeicherten Lernstand durch die Sicherung ersetzen?"))return;
+ keys.forEach(k=>d[k]===null?localStorage.removeItem(k):localStorage.setItem(k,d[k]));updateProgress();updateQuranProgress();renderTools();refreshHome();
+ }catch(e){alert("Sicherung konnte nicht gelesen werden.");}finally{input.value="";}
+}
+document.addEventListener("DOMContentLoaded",()=>{backState();refreshHome();});
+
+const fiqh3=[["Einführung in den Fiqh", "Fiqh unterscheidet Voraussetzungen, Pflichten, empfohlene Handlungen und Ungültigkeitsgründe. Im hanbalitischen Studium werden diese Kategorien zunächst an der rituellen Reinheit erlernt.", "Akhṣar al-Mukhtaṣarāt; Zād al-Mustaqniʿ – Reinheit"], ["Taharah – Reinheit", "Wudu umfasst die Absicht, das Waschen des Gesichts einschließlich Mund und Nase, der Arme bis zu den Ellenbogen, das Streichen über den Kopf einschließlich der Ohren und das Waschen der Füße bis zu den Knöcheln. Reihenfolge und unmittelbare Aufeinanderfolge gehören im hanbalitischen Lehrmodell zu den Pflichten. Ghusl erfordert die Reinigung des gesamten Körpers einschließlich Mund und Nase. Tayammum ist unter bestimmten Voraussetzungen bei fehlendem oder nicht verwendbarem Wasser möglich. Einzelheiten und Ausnahmen bedürfen weiterer Prüfung.", "Quran 5:6; beide Fiqh-Werke – Kitāb aṭ-Ṭahārah"], ["Das Gebet – Salah", "Vor dem Gebet sind unter anderem Gebetszeit, Reinheit, Bedeckung und Gebetsrichtung zu beachten. Das Gebet umfasst Eröffnungstakbir, Rezitation, Verbeugung, Aufrichten, Niederwerfungen, Sitzen und abschließenden Taslim. Im hanbalitischen Fiqh werden Säulen, Pflichten und Sunnah-Handlungen unterschieden; ihre Auslassung hat unterschiedliche Folgen.", "Bukhari 631; beide Fiqh-Werke – Kitāb aṣ-Ṣalāh"], ["Das Fasten – Sawm", "Das Ramadanfasten umfasst die Absicht und den Verzicht auf Essen, Trinken und Geschlechtsverkehr von der Morgendämmerung bis zum Sonnenuntergang. Krankheit und Reise können Erleichterungen begründen. Nachholen und Ersatzleistungen sind unterschiedliche Rechtsfragen.", "Quran 2:183–185; beide Fiqh-Werke – Kitāb aṣ-Ṣiyām"], ["Zakah", "Zakah ist eine verpflichtende Abgabe auf bestimmte Vermögensarten unter festgelegten Voraussetzungen. Nisab bezeichnet die Mindestmenge; Hawl das maßgebliche Mondjahr bei bestimmten Vermögensarten. Für Geldvermögen beträgt der übliche Satz bei erfüllten Voraussetzungen 2,5 Prozent. Andere Vermögensarten haben eigene Regeln.", "Quran 9:60; beide Fiqh-Werke – Kitāb az-Zakāh"], ["Hajj und Umrah", "Hajj ist für den dazu fähigen Muslim einmal im Leben verpflichtend. Zu den zentralen Riten gehören Ihram, der Aufenthalt in Arafat, Tawaf und Saʿy. Umrah umfasst Ihram, Tawaf, Saʿy und das Kürzen oder Rasieren der Haare. Die hanbalitische Lehre betrachtet auch die Umrah bei erfüllten Voraussetzungen als verpflichtend.", "Quran 3:97; beide Fiqh-Werke – Kitāb al-Ḥajj"]];
+const had3=[["Absicht", "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ", "Die Taten richten sich nach den Absichten.", "Bukhari 1", "bukhari:1"], ["Gebet", "صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي", "Betet, wie ihr mich beten gesehen habt.", "Bukhari 631", "bukhari:631"], ["Reinheit", "الطُّهُورُ شَطْرُ الإِيمَانِ", "Die Reinheit ist die Hälfte des Glaubens.", "Muslim 223", "muslim:223"], ["Fasten", "الصِّيَامُ جُنَّةٌ", "Das Fasten ist ein Schutzschild.", "Bukhari 1894", "bukhari:1894"], ["Umgang", "الدِّينُ النَّصِيحَةُ", "Die Religion ist aufrichtiger Rat.", "Muslim 55", "muslim:55"], ["Barmherzigkeit", "مَنْ لَا يَرْحَمْ لَا يُرْحَمْ", "Wer keine Barmherzigkeit zeigt, dem wird keine Barmherzigkeit erwiesen.", "Bukhari 5997", "bukhari:5997"]];
+const terms3=[["عقيدة", "ʿAqīda", "Glaubensüberzeugung"], ["توحيد", "Tawḥīd", "Einzigkeit Allahs und ausschließliche Anbetung"], ["ربوبية", "Rubūbiyya", "Herrschaft Allahs"], ["ألوهية", "Ulūhiyya", "Alleiniges Anbetungsrecht Allahs"], ["شرك", "Shirk", "Beigesellung"], ["إيمان", "Īmān", "Glaube"], ["إحسان", "Iḥsān", "Vollkommenheit der Anbetung"], ["قدر", "Qadar", "Vorherbestimmung"], ["فقه", "Fiqh", "Verständnis religiöser Rechtsnormen"], ["طهارة", "Ṭahāra", "Rituelle Reinheit"], ["وضوء", "Wuḍūʾ", "Kleine rituelle Waschung"], ["غسل", "Ghusl", "Ganzkörperwaschung"], ["تيمم", "Tayammum", "Rituelle Reinigung mit geeigneter Erde"], ["صلاة", "Ṣalāh", "Rituelles Gebet"], ["ركوع", "Rukūʿ", "Verbeugung"], ["سجود", "Sujūd", "Niederwerfung"], ["زكاة", "Zakāh", "Verpflichtende Abgabe"], ["صوم", "Ṣawm", "Fasten"], ["حج", "Ḥajj", "Pilgerfahrt"], ["تفسير", "Tafsīr", "Quranauslegung"], ["حديث", "Ḥadīth", "Überlieferung"], ["إسناد", "Isnād", "Überlieferungskette"], ["متن", "Matn", "Überlieferungstext"], ["سنة", "Sunna", "Prophetische Lehre und Praxis"], ["توبة", "Tawba", "Reue und Umkehr"]];
+
+fiqh3.forEach((e,i)=>{lessonDetails["fiqh-"+i]={intro:e[1],sections:[["Studiengrundlage",e[2]],["Einordnung","Einführende didaktische Zusammenfassung; keine geprüfte wörtliche Wiedergabe einer bestimmten Sharḥ-Ausgabe."]]}});
+function renderDictionary(){
+ const q=document.getElementById("dictSearch").value.toLowerCase();
+ document.getElementById("dictList").innerHTML=terms3.filter(e=>e.join(" ").toLowerCase().includes(q)).map(e=>`<div class="tile"><div class="arabic">${esc(e[0])}</div><h3>${esc(e[1])}</h3><p>${esc(e[2])}</p></div>`).join("");
+}
+function renderHad3(){
+ const q=document.getElementById("hadSearch").value.toLowerCase();
+ document.getElementById("had3List").innerHTML=had3.filter(e=>e.join(" ").toLowerCase().includes(q)).map(e=>`<div class="card"><span class="tag">${esc(e[0])}</span><div class="arabic">${esc(e[1])}</div><p>${esc(e[2])}</p><a class="taf-link" target="_blank" rel="noopener" href="https://sunnah.com/${e[4]}">${esc(e[3])} – vollständige Überlieferung</a><p class="small">Arabischer Auszug; eigene deutsche Bedeutungswiedergabe.</p></div>`).join("");
+}
+const bookPaths=[[0,1,16],[0,2,5],[4,5,7],[7,14,15],[4,5,7],[6,11,12,13,14],[6,14,17],[11,14,16],[0,1,2,3,4,5],[0,1,2,3,4,5]];
+function openBook(i){
+ const b=books[i],root=document.getElementById("bookContent");
+ root.innerHTML=`<h2>${esc(b[0])}</h2><p>${esc(b[1])}</p><p class="small">Thematischer Studienpfad, keine verifizierte Kapitelgliederung des Originalwerks.</p>`+bookPaths[i].map((n,j)=>`<div class="card"><h3>Studieneinheit ${j+1}: ${esc(courses.find(c=>c.id===b[2]).lessons[n][0])}</h3><button class="action" onclick="openLesson('${b[2]}',${n})">Lernen</button></div>`).join("");
+ showPage("bookStudy");document.getElementById("bookStudy").dataset.book=i;
+}
+const oldRenderTools3=renderTools;
+renderTools=function(){oldRenderTools3();document.getElementById("libraryList").innerHTML=books.map((b,i)=>`<div class="tile"><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p><button class="action" onclick="openBook(${i})">Studienkurs öffnen</button></div>`).join("");};
+const play3=playQuranAyah;
+let audioToken=0;
+playQuranAyah=async function(verse,button){
+ const token=++audioToken, surah=currentSurah?.number;
+ await play3(verse,button);
+ if(token!==audioToken)return;
+ const player=document.getElementById("quranAudioPlayer"),end=player.onended;
+ player.playbackRate=Number(document.getElementById("audioSpeed").value);
+ player.onended=()=>{
+ if(end)end();
+ if(token!==audioToken||currentSurah?.number!==surah)return;
+ const mode=document.getElementById("audioMode").value;
+ if(mode==="repeat"){playQuranAyah(verse,button);return;}
+ if(mode==="next"){
+ const next=currentVerses.find(v=>v.number===verse.number+1);
+ if(next){const b=document.querySelector('[data-verse="'+next.number+'"] .quran-play-button');if(b)playQuranAyah(next,b);}
+ }
+ };
+};
+document.addEventListener("DOMContentLoaded",()=>{renderDictionary();renderHad3();});
+
+const modules4=[[["Begriff und Gegenstand", "Aqida behandelt die grundlegenden Glaubensüberzeugungen. Sie unterscheidet sich vom Fiqh, der praktische Rechtsnormen behandelt.", "51:56"], ["Zweck der Schöpfung", "Anbetung umfasst nicht nur Rituale, sondern auch die religiöse Ausrichtung des Herzens.", "51:56"], ["Erkenntnis und Belege", "Eine Glaubensaussage über das Verborgene benötigt einen Offenbarungsbeleg. Eigene Vermutungen sind keine Offenbarung.", "17:36"]], [["Islam", "Die fünf Säulen strukturieren die grundlegende religiöse Praxis.", ""], ["Iman", "Die sechs Glaubenssäulen beschreiben die grundlegenden Glaubensinhalte.", ""], ["Ihsan", "Die Anbetung in dem Bewusstsein, dass Allah den Diener sieht, verbindet Aufmerksamkeit und Aufrichtigkeit.", ""]], [["Erstes Zeugnis", "Die Schahada verneint das Anbetungsrecht anderer und bestätigt es für Allah allein.", "47:19"], ["Zweites Zeugnis", "Das Zeugnis für Muhammad als Gesandten verpflichtet zur Anerkennung seiner Botschaft.", "48:29"], ["Wissen und Aufrichtigkeit", "Das bloße Aussprechen eines Satzes ist vom Verständnis seiner Bedeutung zu unterscheiden.", "98:5"]], [["Allah und Engel", "Der Glaube an Allah und Seine Engel verbindet die Anerkennung des Schöpfers mit dem Glauben an geschaffene Diener.", "2:285"], ["Bücher und Gesandte", "Offenbarung und ihre Übermittlung gehören zusammen.", "4:136"], ["Jenseits und Qadar", "Der Mensch handelt verantwortlich, obwohl Allahs Wissen alles umfasst.", "54:49"]], [["Schöpfung", "Allah ist der Schöpfer aller Dinge.", "39:62"], ["Versorgung", "Geschaffene Mittel der Versorgung sind nicht mit unabhängiger göttlicher Macht gleichzusetzen.", "11:6"], ["Herrschaft und Anbetung", "Die Anerkennung des Schöpfers führt zur Frage, wem Anbetung gebührt.", "10:31"]], [["Duʿa", "Religiöse Anrufung ist von gewöhnlichen Bitten um menschliche Hilfe zu unterscheiden.", "40:60"], ["Aufrichtigkeit", "Religiöse Handlungen sollen Allah gewidmet sein.", "98:5"], ["Liebe, Hoffnung und Furcht", "Diese inneren Formen der Anbetung ergänzen einander.", "17:57"]], [["Namen", "Allahs schöne Namen sind Gegenstand der Offenbarung.", "7:180"], ["Eigenschaften", "Die atharitische Methode bestätigt offenbarte Eigenschaften ohne Gleichsetzung mit Geschöpfen.", "42:11"], ["Grenzen des Wissens", "Die Bestätigung einer Eigenschaft ist nicht die Behauptung, ihre Beschaffenheit zu kennen.", "20:110"]], [["Begriff des Schirk", "Schirk bezeichnet die Beigesellung in Angelegenheiten, die Allah allein gebühren.", "31:13"], ["Aufrichtigkeit und Zurschaustellung", "Religiöse Handlungen sollen nicht dem Erwerb menschlicher Anerkennung dienen.", "107:4-6"], ["Umkehr und Urteil", "Die Einordnung einer Handlung ersetzt keine sorgfältige Beurteilung einer konkreten Person. Reue bleibt möglich.", "39:53"]], [["Geschaffene Diener", "Engel sind Geschöpfe Allahs und keine Gottheiten.", "21:26-27"], ["Aufgaben", "Der Quran nennt Engel, die menschliche Taten aufzeichnen.", "82:10-12"], ["Offenbarung", "Jibril wird mit der Übermittlung der Offenbarung verbunden.", "2:97"]], [["Offenbarte Schriften", "Der Glaube an frühere Offenbarungen ist Teil des Iman.", "4:136"], ["Quran als Maßstab", "Der Quran beschreibt seine Beziehung zu früheren Schriften.", "5:48"], ["Überlieferung", "Ursprüngliche Offenbarung und heutige Textüberlieferung sind begrifflich zu unterscheiden.", "15:9"]], [["Gemeinsame Botschaft", "Die Gesandten riefen zur Anbetung Allahs allein auf.", "16:36"], ["Menschlichkeit", "Propheten sind Menschen und keine Gottheiten.", "18:110"], ["Abschluss des Prophetentums", "Muhammad wird als Siegel der Propheten bezeichnet.", "33:40"]], [["Göttliche Rede", "In der atharitischen Lehre wird der Quran als Allahs unerschaffenes Wort verstanden.", "9:6"], ["Rezitation", "Menschliche Stimme und Rezitationshandlung sind von Allahs Rede zu unterscheiden.", ""], ["Umgang mit dem Quran", "Nachdenken über den Quran gehört zu seinem Studium.", "38:29"]], [["Tod und Auferstehung", "Der Tod beendet das diesseitige Leben, nicht die Verantwortung vor Allah.", "23:15-16"], ["Abrechnung", "Auch geringfügige Taten werden berücksichtigt.", "99:7-8"], ["Hoffnung und Verantwortung", "Die Hoffnung auf Vergebung soll nicht zur Gleichgültigkeit führen.", "39:53"]], [["Wissen", "Allahs Wissen umfasst alles.", "6:59"], ["Niederschrift und Wille", "Die Vorherbestimmung umfasst nach atharitischer Lehre Wissen, Niederschrift, Willen und Schöpfung.", "57:22"], ["Verantwortlichkeit", "Die Anerkennung des Qadar hebt menschliche Entscheidungen und Pflichten nicht auf.", "76:3"]], [["Iman", "Im atharitischen Verständnis umfasst Iman Überzeugung, Aussage und Handlung.", "8:2"], ["Kufr", "Allgemeine Glaubenskategorien dürfen nicht ohne Prüfung auf einzelne Personen übertragen werden.", ""], ["Nifaq", "Innere Glaubensheuchelei ist von einzelnen heuchlerischen Verhaltensweisen zu unterscheiden.", "4:145"]], [["Sünde", "Eine Sünde ist nicht automatisch ein Austritt aus dem Islam.", "4:48"], ["Tawba", "Reue umfasst Bedauern, Aufgabe des Fehlverhaltens und den Entschluss zur Besserung.", "66:8"], ["Rechte anderer", "Die Verantwortung gegenüber Mitmenschen bleibt auch bei religiöser Reue relevant.", "4:58"]], [["Sunnah", "Die prophetische Lehre ist eine Grundlage religiöser Orientierung.", "59:7"], ["Bidʿah", "Religiöse Neuerungen ohne Grundlage sind von neuen technischen Mitteln zu unterscheiden.", ""], ["Sahaba", "Die frühen Gefährten besitzen eine besondere Stellung in der sunnitischen Tradition.", "9:100"]], [["Quellenkritik", "Qurantext, Hadith, Gelehrtenkommentar und eigene Erklärung sind unterschiedliche Textarten.", "17:36"], ["Meinungsunterschiede", "Atharitische Positionen sind als solche zu kennzeichnen; andere sunnitische Auslegungsmethoden dürfen nicht pauschal gleichgesetzt werden.", ""], ["Wiederholung", "Erkläre die sechs Glaubenssäulen, die drei Tawhid-Kategorien und den Unterschied zwischen allgemeiner Norm und Einzelfallurteil.", ""]]];
+
+const previousLesson4=openLesson;
+openLesson=function(c,i){
+ previousLesson4(c,i);
+ if(c!=="aqida")return;
+ const root=document.getElementById("lessonContent"),panel=document.createElement("div");
+ panel.className="card";
+ panel.innerHTML="<h2>Vertiefungslehrgang – Modul "+(i+1)+"</h2><p>Didaktische Unterrichtseinheiten mit Belegstellen zum eigenständigen Nachlesen. Keine geprüften Tafsir- oder Sharḥ-Zitate.</p>"+modules4[i].map((e,j)=>`<details style="padding:14px;border-bottom:1px solid #526348"><summary style="cursor:pointer;color:var(--gold)">${i+1}.${j+1} ${esc(e[0])}</summary><p>${esc(e[1])}</p>${e[2]?`<a target="_blank" rel="noopener" href="https://quran.com/${e[2].replace(':','/')}">Quran ${esc(e[2])} nachlesen</a>`:""}<p><strong>Lernaufgabe:</strong> Erkläre ${esc(e[0])} in eigenen Worten und unterscheide Beleg und Erklärung.</p></details>`).join("");
+ root.append(panel);
+};
+
+const fiqhUnits5=[["Einführung in den Fiqh", [["Rechtsnormen", "Pflicht, Empfehlung, Erlaubnis, Missbilligung und Verbot sind Kategorien der rechtlichen Bewertung. Eine empfohlene Handlung ist nicht allein deshalb verpflichtend, weil sie regelmäßig praktiziert wird.", ""], ["Gültigkeit", "Die Gültigkeit einer Handlung ist von ihrer Belohnung und der Aufrichtigkeit der Absicht zu unterscheiden. Voraussetzungen müssen vorliegen, Säulen sind Bestandteile der Handlung.", ""], ["Rechtsschule", "Die hanbalitische Rechtsschule besitzt eine eigene Systematik und unterschiedliche überlieferte Auffassungen. Ein Lehrbuch vermittelt eine Auswahl daraus, nicht sämtliche Positionen.", ""], ["Absicht", "Die Absicht ist eine Handlung des Herzens. Der Hadith über die Absichten ist eine zentrale Grundlage für die Unterscheidung religiöser Handlungen.", "Bukhari 1"], ["Quellenarbeit", "Unterscheide Quranbeleg, Hadith, Lehrbuchregel und didaktisches Beispiel. Ein Beleg allein beantwortet nicht automatisch jede Detailfrage.", ""]]], ["Taharah – Reinheit", [["Wasser", "Für die rituelle Reinigung wird grundsätzlich geeignetes Wasser verwendet. Die Beurteilung von Veränderungen durch Verunreinigung erfordert die Unterscheidungen des Reinheitskapitels.", "5:6"], ["Hadath und Najasa", "Hadath bezeichnet einen rituellen Zustand; Najasa eine rechtlich als unrein eingeordnete Substanz. Das Entfernen einer Verunreinigung ersetzt nicht automatisch Wudu.", ""], ["Wudu Schritt für Schritt", "Fasse die Absicht, wasche Gesicht einschließlich Mund und Nase, Arme einschließlich Ellenbogen, streiche über den gesamten Kopf einschließlich Ohren und wasche die Füße einschließlich Knöchel. Halte die Reihenfolge und unmittelbare Aufeinanderfolge ein. Die Basmala hat in der hanbalitischen Standardlehre bei Erinnerung eine besondere Pflichtstellung.", "5:6"], ["Wudu-Ungültigkeit", "Ausscheidungen aus den beiden natürlichen Ausgängen und Bewusstseinsverlust gehören zu den zentralen Ungültigkeitsgründen. Kamelfleisch ist in der hanbalitischen Schule ebenfalls relevant. Einzelheiten etwa zu Schlaf und Berührung sind gesondert zu lernen.", "Muslim 360"], ["Ghusl", "Bei der verpflichtenden Ganzkörperwaschung müssen die Absicht und die Reinigung des ganzen Körpers einschließlich Mund und Nase berücksichtigt werden. Ein vollständiger Ghusl kann zusätzlich die prophetisch überlieferte Waschreihenfolge enthalten.", "5:6"], ["Tayammum", "Bei fehlendem oder nicht verwendbarem Wasser kann unter den rechtlichen Voraussetzungen Tayammum vorgenommen werden. Gesicht und Hände werden mit geeigneter reiner Erde bestrichen. Die Voraussetzungen und Dauer der Erlaubnis müssen im Einzelfall beachtet werden.", "4:43"], ["Menstruation und Wochenbett", "Während der Menstruation werden die rituellen Gebete nicht verrichtet und nicht nachgeholt; versäumte Ramadanfastentage werden nachgeholt. Unregelmäßige Blutungen sind davon zu unterscheiden.", "Muslim 335"], ["Zweifel", "Ein sicher feststehender Reinheitszustand wird nicht allein durch einen bloßen Zweifel aufgehoben. Wiederhole die Waschung nicht zwanghaft wegen unbestimmter Vermutungen.", "Bukhari 137"]]], ["Das Gebet – Salah", [["Gebetszeiten", "Die fünf Pflichtgebete besitzen bestimmte Zeiträume. Die tatsächlichen Zeiten richten sich nach dem Sonnenstand; örtliche Gebetskalender sind praktische Hilfsmittel.", "4:103"], ["Voraussetzungen", "Vor dem Gebet sind unter anderem die Gebetszeit, rituelle Reinheit, Entfernung von Unreinheiten, Bedeckung und Gebetsrichtung zu beachten. Ausnahmen bestehen etwa bei Krankheit oder Unfähigkeit.", "2:144"], ["Eröffnung und Stehen", "Das Pflichtgebet wird bei Fähigkeit stehend verrichtet und mit dem Eröffnungstakbir begonnen. Bei körperlicher Unfähigkeit bestehen Erleichterungen.", "Bukhari 1117"], ["Rezitation", "Al-Fatiha besitzt eine zentrale Stellung in der Gebetsrakʿa. Die Regel für den Mitbetenden hinter einem Imam ist gesondert zu behandeln.", "Bukhari 756"], ["Ruku und Sujud", "Verbeugung, Aufrichten und zwei Niederwerfungen gehören zum Aufbau einer Rakʿa. Ruhe in den Gebetspositionen ist nicht durch hastige Bewegungen zu ersetzen.", "Bukhari 757"], ["Tashahhud und Taslim", "Die Sitzabschnitte und der abschließende Friedensgruß gehören zum Gebetsaufbau. Erster und letzter Tashahhud haben in der hanbalitischen Systematik unterschiedliche rechtliche Stellungen.", ""], ["Säulen und Pflichten", "Eine vergessene Säule wird nicht allein durch die Vergesslichkeitsniederwerfungen ersetzt. Bei vergessenen Pflichten kann Sujud as-Sahw relevant sein. Die genaue Korrektur hängt von der ausgelassenen Handlung und dem Zeitpunkt der Erinnerung ab.", ""], ["Gemeinschaftsgebet", "Der Mitbetende folgt dem Imam und soll ihm nicht in seinen Bewegungen zuvorkommen. Verspätet Hinzukommende ergänzen fehlende Gebetseinheiten nach dem Gemeinschaftsgebet.", "Bukhari 722"], ["Reise und Krankheit", "Auf Reisen können bestimmte viergliedrige Pflichtgebete verkürzt werden. Das Zusammenlegen ist eine eigene Rechtsfrage und nicht mit dem Verkürzen gleichzusetzen.", "4:101"], ["Freiwillige Gebete", "Regelmäßige freiwillige Gebete, Witr und Nachtgebet ergänzen die Pflichtgebete. Sie besitzen unterschiedliche rechtliche Stellungen und Zeiten.", "Muslim 728"]]], ["Das Fasten – Sawm", [["Ramadan", "Das Fasten im Ramadan ist eine Pflicht für diejenigen, welche die Voraussetzungen erfüllen. Der Fastentag reicht von der wahren Morgendämmerung bis zum Sonnenuntergang.", "2:183-187"], ["Absicht", "Beim verpflichtenden Ramadanfasten ist nach der hanbalitischen Standardlehre die Absicht vor der Morgendämmerung für den jeweiligen Fastentag zu fassen.", ""], ["Ungültigkeitsgründe", "Bewusstes Essen, Trinken und Geschlechtsverkehr während des Fastentages machen das Fasten grundsätzlich ungültig. Medizinische Sonderfälle benötigen eine gesonderte Prüfung.", ""], ["Vergessen", "Wer aus Vergessen isst oder trinkt, setzt sein Fasten fort. Vergessen und bewusstes Unterbrechen sind rechtlich nicht gleichzusetzen.", "Bukhari 1933"], ["Erleichterungen", "Reise und Krankheit können das Verschieben des Fastens erlauben. Dauerhafte Unfähigkeit ist von vorübergehender Krankheit zu unterscheiden.", "2:185"], ["Qada, Fidya, Kaffara", "Nachholen, Ersatzspeisung und Sühneleistung sind verschiedene Rechtsfolgen. Sie dürfen nicht ohne Prüfung des konkreten Grundes gegeneinander ausgetauscht werden.", ""], ["Suhur und Iftar", "Die Mahlzeit vor der Morgendämmerung und das zeitnahe Fastenbrechen nach Sonnenuntergang gehören zur prophetischen Praxis.", "Bukhari 1923"], ["Freiwilliges Fasten", "Freiwillige Fastentage ergänzen das Pflichtfasten. Die beiden Festtage sind keine erlaubten Fastentage.", "Bukhari 1990"]]], ["Zakah", [["Voraussetzungen", "Zakah hängt von der Vermögensart, dem Eigentum und der maßgeblichen Mindestmenge ab. Ein Mondjahr ist bei bestimmten Vermögensarten erforderlich, nicht bei allen.", ""], ["Nisab und Hawl", "Nisab ist die Mindestmenge, Hawl das maßgebliche Mondjahr. Die Bewertung moderner Geldvermögen und die Wahl des Gold- oder Silbermaßstabs bedürfen gesonderter Prüfung.", ""], ["Berechnung", "Bei einem vollständig zakahpflichtigen Geldvermögen von 10.000 Euro ergibt der Satz von 2,5 Prozent eine Abgabe von 250 Euro. Das Beispiel setzt sämtliche Voraussetzungen voraus.", ""], ["Empfänger", "Der Quran nennt acht Empfängerkategorien. Nicht jede wohltätige Ausgabe ist deshalb automatisch als Zakah anrechenbar.", "9:60"], ["Handelswaren", "Für zum Handel bestimmte Waren gelten eigene Bewertungsregeln. Persönliche Gebrauchsgegenstände sind davon zu unterscheiden.", ""], ["Zakat al-Fitr", "Die Abgabe zum Ende des Ramadan ist von der Vermögenszakah zu unterscheiden. Die klassische hanbalitische Regel sieht eine Abgabe in geeigneten Nahrungsmitteln vor.", "Bukhari 1503"]]], ["Hajj und Umrah", [["Verpflichtung", "Hajj ist bei erfüllten Voraussetzungen einmal im Leben verpflichtend. Die hanbalitische Standardlehre betrachtet auch Umrah als Pflicht bei entsprechender Fähigkeit.", "3:97"], ["Ihram und Miqat", "Ihram ist der rituelle Eintritt in die Pilgerhandlung, nicht bloß das Tragen bestimmter Kleidung. Die Miqat-Grenzen sind für den Eintritt zu beachten.", "Bukhari 1524"], ["Umrah", "Die grundlegende Abfolge umfasst Eintritt in Ihram, Tawaf, Saʿy und Kürzen oder Rasieren der Haare. Säulen und Pflichten sind dabei zu unterscheiden.", ""], ["Pilgerarten", "Ifrad, Qiran und Tamattuʿ unterscheiden sich in der Verbindung von Hajj und Umrah und den damit verbundenen Pflichten.", "2:196"], ["Arafat", "Der Aufenthalt in Arafat ist ein zentraler Bestandteil des Hajj. Der gültige Zeitraum ist eine wichtige rechtliche Detailfrage.", ""], ["Muzdalifa und Mina", "Die Aufenthalte und weiteren Riten werden nach ihrer rechtlichen Stellung unterschieden. Für Kranke und andere entschuldigte Personen können Erleichterungen gelten.", "2:198"], ["Tawaf und Saʿy", "Tawaf umfasst sieben Umrundungen der Kaaba; Saʿy sieben Wege zwischen Safa und Marwa, beginnend bei Safa. Die Voraussetzungen beider Riten sind gesondert zu beachten.", "2:158"], ["Fehler und Ersatzleistungen", "Nicht jeder Fehler hat dieselbe Rechtsfolge. Eine ausgelassene Säule, eine versäumte Pflicht und ein Verstoß gegen Ihram-Regeln müssen unterschiedlich behandelt werden.", ""]]], ["Nikah – Eheschließung", [["Zustimmung", "Die Eheschließung erfordert die Beachtung der Zustimmung der Beteiligten. Zwang ist nicht mit einer ordnungsgemäßen Zustimmung gleichzusetzen.", "Muslim 1421"], ["Wali und Zeugen", "Im hanbalitischen Lehrmodell gehören der Ehevormund und die Zeugenschaft zu den Voraussetzungen eines gültigen Ehevertrags. Konkrete Hindernisse und Vertretungsfragen sind gesondert zu prüfen.", ""], ["Mahr", "Die Brautgabe ist ein Recht der Ehefrau und nicht ein Kaufpreis für die Person. Ihre Vereinbarung und Fälligkeit sind rechtlich zu unterscheiden.", "4:4"], ["Ehevertrag", "Angebot und Annahme müssen in einer rechtlich geeigneten Form erfolgen. Eine religiöse Eheschließung ersetzt in Deutschland nicht die standesamtliche Eheschließung.", ""], ["Gegenseitige Rechte", "Gütiger Umgang, Verantwortung und Schutz vor Schaden sind zentrale Maßstäbe. Eheliche Pflichten rechtfertigen weder Gewalt noch Zwang.", "4:19"], ["Unterhalt", "Die klassische Rechtslehre behandelt Unterhalt und angemessene Unterkunft als eigenständige Ansprüche. Konkrete Konflikte benötigen fachkundige Beratung.", ""], ["Trennung", "Talaq, Khulʿ und gerichtliche Auflösung sind unterschiedliche Wege der Beendigung einer Ehe. Bei konkreten Fällen sind religiöse und staatliche Rechtsfragen getrennt zu klären.", "2:229"]]], ["Janazah – Bestattung", [["Begleitung", "Der respektvolle Umgang mit Sterbenden und Angehörigen steht im Vordergrund. Medizinische und gesetzliche Anforderungen sind einzuhalten.", ""], ["Waschung und Leichentuch", "Die rituelle Waschung und das Einhüllen des Verstorbenen werden als gemeinschaftliche Pflichten behandelt. Die Durchführung erfordert praktische Anleitung und Wahrung der Würde.", "Bukhari 1253"], ["Totengebet", "Das Totengebet wird stehend mit Takbiren verrichtet, ohne Ruku und Sujud. Es umfasst Bittgebete für den Verstorbenen.", ""], ["Beisetzung", "Die Beisetzung erfolgt respektvoll und unter Beachtung der örtlichen Bestattungsvorschriften. Die klassische Rechtslehre behandelt die Ausrichtung zur Qibla.", ""], ["Trauer", "Trauer und Tränen sind von verbotenen Formen der Klage zu unterscheiden. Angehörige sollen unterstützt werden.", "Bukhari 1303"]]]];
+
+const fiqhCourse5=courses.find(c=>c.id==="fiqh");
+fiqhUnits5.slice(6).forEach(e=>fiqhCourse5.lessons.push([e[0],"Eigenständiges Modul des hanbalitischen Fiqh-Lehrgangs."]));
+fiqhUnits5.slice(6).forEach((e,i)=>lessonDetails["fiqh-"+(i+6)]={intro:"Einführung in "+e[0],sections:[["Studienrahmen","Hanbalitische Rechtslehre; didaktische Einführung, keine überprüfte Wiedergabe einer bestimmten Buchausgabe."]]});
+const oldLesson5=openLesson;
+openLesson=function(c,i){
+ oldLesson5(c,i);if(c!=="fiqh")return;
+ const root=document.getElementById("lessonContent"),panel=document.createElement("div");
+ panel.className="card";
+ const key="islamAcademyFiqhUnits";
+ let done;try{done=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){done=[]}
+ panel.innerHTML="<h2>Hanbalitischer Fiqh – "+esc(fiqhUnits5[i][0])+"</h2><p>Studienorientierung: Akhṣar al-Mukhtaṣarāt und Zād al-Mustaqniʿ. Die folgenden Lehrtexte sind didaktische Zusammenfassungen; Buchstellen und Hadithwortlaute sind noch nicht editionsbezogen geprüft.</p><p id='fiqhUnitCount'></p>";
+ fiqhUnits5[i][1].forEach((e,j)=>{
+ const id=i+"-"+j,box=document.createElement("details");box.style.cssText="padding:14px;border-bottom:1px solid #526348";
+ let link="";
+ if(e[2]){const h=e[2].match(/^(Bukhari|Muslim) (.+)$/);const url=h?"https://sunnah.com/"+h[1].toLowerCase()+":"+h[2]:"https://quran.com/"+e[2].replace(":","/");link=`<p><a target="_blank" rel="noopener" href="${url}">${esc(e[2])} – Beleg zum Nachlesen</a></p>`;}
+ box.innerHTML=`<summary style="cursor:pointer;color:var(--gold)">${i+1}.${j+1} ${esc(e[0])}</summary><p>${esc(e[1])}</p>${link}<p><strong>Lernaufgabe:</strong> Erkläre ${esc(e[0])} in eigenen Worten und nenne die wichtigsten Voraussetzungen oder Unterscheidungen.</p><label><input type="checkbox" ${done.includes(id)?"checked":""}> Einheit gelernt</label>`;
+ box.querySelector("input").onchange=ev=>{done=done.filter(x=>x!==id);if(ev.target.checked)done.push(id);localStorage.setItem(key,JSON.stringify(done));count();};
+ panel.append(box);
+ });
+ function count(){panel.querySelector("#fiqhUnitCount").textContent=done.filter(x=>x.startsWith(i+"-")).length+" / "+fiqhUnits5[i][1].length+" Einheiten gelernt";}
+ count();root.append(panel);
+};
+
+const fullUnits6={"quran": [[["Gegenstand", "Quranwissenschaften untersuchen Offenbarung, Textüberlieferung, Rezitation und Auslegung.", ""], ["Text und Übersetzung", "Eine Übersetzung vermittelt Bedeutungen, ist aber nicht mit dem arabischen Offenbarungstext identisch.", "12:2"], ["Quellenkritik", "Unterscheide den Vers selbst von Übersetzung und Kommentar.", "17:36"]], [["Wahy", "Offenbarung ist göttliche Mitteilung; der Quran beschreibt verschiedene Weisen göttlicher Mitteilung.", "42:51"], ["Jibril", "Jibril übermittelte den Quran an das Herz des Propheten.", "2:97"], ["Erste Offenbarung", "Der Bericht über den Beginn der Offenbarung nennt die ersten Verse der Sure al-Alaq.", "Bukhari 3"]], [["Suren und Ayat", "Der Mushaf umfasst 114 Suren. Verszählung und Surennummer sind unterschiedliche Angaben.", ""], ["Juz", "Die Einteilung in 30 Teile erleichtert regelmäßige Lektüre; sie ist nicht identisch mit der Sureneinteilung.", ""], ["Sammlung", "Bukhari berichtet über die Sammlung unter Abu Bakr und die Vereinheitlichung der Abschriften unter Uthman.", "Bukhari 4986"]], [["Zeitliche Einteilung", "Makki und Madani bezeichnen in der verbreiteten zeitlichen Einteilung Offenbarungen vor beziehungsweise nach der Hidschra.", ""], ["Kontext", "Ein Offenbarungsanlass ist nicht automatisch die einzige Anwendung eines Verses.", ""], ["Thematische Schwerpunkte", "Glaubensfragen und praktische Normen kommen in beiden Gruppen vor; thematische Tendenzen sind keine absoluten Regeln.", ""]], [["Tafsir", "Tafsir erklärt Bedeutungen und Zusammenhänge des Quran. Ibn Kathir ist der für diese Academy gewählte Kommentar.", ""], ["Belege zusammenführen", "Verse zu einem Thema sollen gemeinsam betrachtet werden, statt einzelne Ausdrücke aus ihrem Zusammenhang zu lösen.", ""], ["Kommentar lesen", "Vergleiche bei 16:36 den arabischen Text, eine Übersetzung und den verlinkten Ibn-Kathir-Kommentar. Die Academy gibt hier keine ungeprüfte Paraphrase als Tafsir aus.", "16:36"]], [["Artikulation", "Makharij sind Artikulationsorte der Buchstaben. Schriftliche Beschreibungen ersetzen keine Hör- und Ausspracheübung.", ""], ["Längen", "Madd bezeichnet Dehnung. Die konkrete Länge hängt von der jeweiligen Rezitationsregel ab.", ""], ["Übung", "Höre eine Ayah, wiederhole sie langsam und vergleiche die Aussprache. Nutze den vorhandenen Wiederholungsmodus.", "73:4"]]], "hadith": [[["Definition", "Ein Hadith überliefert Aussagen, Handlungen oder Billigungen des Propheten; die Überlieferung muss von ihrer Bewertung unterschieden werden.", ""], ["Bedeutung", "Die prophetische Lehre erklärt und konkretisiert religiöse Praxis.", ""], ["Quellenrahmen", "In dieser Academy werden als Hadithbelege ausschließlich Bukhari und Muslim verwendet.", ""]], [["Sunnah", "Sunnah bezeichnet die prophetische Lehre und Praxis; in der Rechtslehre kann der Begriff auch eine empfohlene Handlung bezeichnen.", ""], ["Hadith", "Ein einzelner Bericht ist ein Überlieferungstext, nicht die Gesamtheit der Sunnah.", ""], ["Beispiel", "Der Gebetshadith fordert dazu auf, das Gebet entsprechend der prophetischen Praxis zu verrichten.", "Bukhari 631"]], [["Isnad", "Isnad ist die Kette der Überlieferer. Ihre Untersuchung gehört zur Hadithkritik.", ""], ["Matn", "Matn ist der eigentliche Berichtstext. Übersetzung und erläuternde Zusätze sind davon zu trennen.", ""], ["Varianten", "Mehrere Überlieferungswege können unterschiedliche Formulierungen desselben Ereignisses enthalten.", ""]], [["Sahih", "Die klassische technische Kategorie verlangt unter anderem eine verbundene Kette, zuverlässige und genaue Überlieferer sowie das Fehlen relevanter Abweichungen und verborgener Mängel.", ""], ["Hasan", "Hasan bezeichnet eine akzeptable Überlieferungskategorie mit geringerer Genauigkeit als die entsprechende Sahih-Kategorie; Details unterscheiden sich nach Fachgebrauch.", ""], ["Daif", "Daif bedeutet schwach und ist nicht automatisch gleichbedeutend mit erfunden. Eine eigenständige Einstufung verlangt Fachkenntnis.", ""]], [["Bukhari", "Die Sammlung ist nach Themen und Kapitelüberschriften geordnet; Wiederholungen können unterschiedliche rechtliche Aspekte verdeutlichen.", ""], ["Muslim", "Muslim gruppiert häufig Überlieferungswege und Textvarianten eines Berichts.", ""], ["Nummerierung", "Hadithnummern können je nach Ausgabe abweichen. Sammlung, Kapitel und Textanfang helfen bei der Identifikation.", ""]], [["Kontext", "Ein Bericht muss im sprachlichen und sachlichen Zusammenhang verstanden werden.", ""], ["Allgemein und speziell", "Eine allgemeine Formulierung kann durch einen weiteren Beleg konkretisiert werden.", ""], ["Absicht", "Der Hadith über Absichten zeigt, dass äußerlich ähnliche Handlungen unterschiedliche religiöse Bedeutung besitzen können.", "Bukhari 1"]]], "sira": [[["Religiöses Umfeld", "Der Quran beschreibt die Verehrung weiterer Gottheiten durch Gegner der prophetischen Botschaft.", "39:3"], ["Gesellschaft", "Verwandtschaft, Handel und Schutzbeziehungen bildeten wichtige gesellschaftliche Zusammenhänge. Details werden hier nicht aus ungeprüften Chroniken ergänzt.", ""], ["Kaaba", "Der Quran verbindet das Heiligtum mit Ibrahim und Ismail.", "2:125-127"]], [["Herkunft", "Der Prophet gehörte zu Quraysh. Eine ausführliche Genealogie erfordert gesonderte Quellenprüfung.", ""], ["Kindheit", "Der Quran erinnert daran, dass Allah ihn als Waise fand und ihm Zuflucht gab.", "93:6"], ["Vor der Sendung", "Der Bericht über die erste Offenbarung beschreibt den Rückzug zur Andacht in Hira.", "Bukhari 3"]], [["Hira", "Der Bericht in Bukhari beschreibt die Begegnung mit dem Engel und die Aufforderung zu lesen.", "Bukhari 3"], ["Khadija", "Khadija beruhigte und unterstützte den Propheten nach der Begegnung.", "Bukhari 3"], ["Botschaft", "Die ersten Verse von al-Alaq verbinden Lesen, Schöpfung und Wissen.", "96:1-5"]], [["Tawhid", "Die Verkündigung stellte die alleinige Anbetung Allahs in den Mittelpunkt.", "112:1-4"], ["Widerstand", "Der Quran dokumentiert Einwände gegen die Botschaft und die Aufforderung zur Standhaftigkeit.", ""], ["Geduld", "Die religiöse Antwort auf Bedrängnis umfasst Geduld und verantwortliches Verhalten.", "16:125"]], [["Auswanderung", "Die Hidschra nach Medina markiert einen entscheidenden Übergang der frühen Gemeinschaft.", ""], ["Absicht", "Der Hadith über Absichten nennt die Auswanderung als Beispiel für unterschiedliche Beweggründe.", "Bukhari 1"], ["Höhle", "Der Quran erinnert an die Situation des Propheten und seines Begleiters in der Höhle.", "9:40"]], [["Gemeinschaft", "Die Auswanderer und Helfer werden im Quran gemeinsam gewürdigt.", "59:8-9"], ["Verträge", "Die Vereinbarung von Hudaybiyya gehört zu den wichtigen Ereignissen der medinensischen Zeit.", "Bukhari 2731"], ["Abschluss", "Die Offenbarung von 5:3 spricht von der Vervollkommnung der Religion. Der Bericht in Bukhari verbindet den Vers mit Arafat.", "Bukhari 45"]]], "theology": [[["Erkenntnis", "Sinneswahrnehmung, vernünftige Schlussfolgerung und Offenbarung sind zu unterscheiden.", ""], ["Grenzen", "Nicht jede denkbare Aussage ist eine gesicherte Erkenntnis.", "17:36"], ["Begriffe", "Definiere eine These, bevor du ihre Begründung oder Widerlegung prüfst.", ""]], [["Kontingenz", "Kontingent ist, was existieren kann, aber nicht aus sich heraus notwendig existiert. Dies ist ein philosophischer Arbeitsbegriff.", ""], ["Schöpfung", "Der Quran fragt nach der Herkunft der Menschen und ihrer Schöpfung.", "52:35-36"], ["Abhängigkeit", "Die theologische Aussage über Allahs Unabhängigkeit ist von naturwissenschaftlichen Beschreibungen geschaffener Vorgänge zu unterscheiden.", "112:2"]], [["Transzendenz", "Der Quran verneint eine Gleichheit Allahs mit Geschöpfen.", "42:11"], ["Bestätigung", "Die atharitische Methode bestätigt offenbarte Eigenschaften ohne Festlegung ihres Wie.", ""], ["Unterschiede", "Andere sunnitische Schulen verwenden teilweise andere Auslegungsmethoden. Diese Unterschiede sind sachlich darzustellen.", ""]], [["Wissen und Entscheidung", "Vorheriges Wissen und menschliche Entscheidung sind begrifflich zu unterscheiden.", ""], ["Verantwortung", "Der Quran verbindet menschliches Handeln mit Verantwortung.", "99:7-8"], ["Praxis", "Qadar ist keine Entschuldigung für bewusstes Fehlverhalten.", ""]], [["Adab", "Sachliche Kritik richtet sich auf Aussagen und Begründungen, nicht auf persönliche Herabsetzung.", "16:125"], ["Rechtsfragen", "Ein Unterschied in einer Fiqh-Frage ist nicht automatisch ein Unterschied in den Glaubensgrundlagen.", ""], ["Einzelfall", "Allgemeine theologische Kategorien ersetzen keine fachkundige Einzelfallbeurteilung.", ""]], [["Fragen präzisieren", "Formuliere den konkreten Zweifel und unterscheide historische, sprachliche und logische Fragen.", ""], ["Belege prüfen", "Prüfe Quelle, Kontext und Schlussfolgerung getrennt.", ""], ["Offene Fragen", "Ein vorläufig unbeantwortetes Problem ist kein Grund, eine erfundene Erklärung als Gewissheit auszugeben.", ""]]], "arabic": [[["Schreibrichtung", "Arabisch wird von rechts nach links geschrieben. Zahlen können eine andere Schreibrichtung besitzen.", ""], ["Buchstaben", "ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي — die 28 Grundbuchstaben.", ""], ["Verbindungen", "ا د ذ ر ز و verbinden sich nicht mit dem folgenden Buchstaben in Schreibrichtung. Übe einzelne Buchstaben und Wortformen.", ""]], [["Kurzvokale", "Fatḥa ـَ entspricht ungefähr a, Kasra ـِ i, Ḍamma ـُ u.", ""], ["Sukun und Shadda", "Sukun ـْ markiert fehlenden Kurzvokal, Shadda ـّ die Verdoppelung eines Konsonanten.", ""], ["Übung", "Lies بَ بِ بُ und vergleiche anschließend بَتَ mit بَتَّ.", ""]], [["Lange Vokale", "ا و ي können in geeigneten Kombinationen lange Vokale ā, ū, ī darstellen.", ""], ["Artikulation", "ح und ه sowie ع und ء sind verschiedene Laute. Höre sie bei einem kompetenten Sprecher.", ""], ["Umschrift", "Umschrift ist eine Lesehilfe, kein Ersatz für die arabische Aussprache.", ""]], [["Nomen", "Kitāb كتاب bedeutet Buch; bayt بيت bedeutet Haus.", ""], ["Artikel", "ال bezeichnet den bestimmten Artikel. Bei Sonnenbuchstaben wird das l in der Aussprache assimiliert.", ""], ["Adjektiv", "Ein attributives Adjektiv folgt gewöhnlich dem Nomen und stimmt unter anderem in Bestimmtheit und Genus überein.", ""]], [["Pronomen", "أنا ich, أنتَ du (m.), أنتِ du (w.), هو er, هي sie, نحن wir.", ""], ["Nominalsatz", "أنا طالب bedeutet: Ich bin Student. Im einfachen Präsensnominalsatz steht oft kein eigenes Wort für sein.", ""], ["Verben", "كتب kataba bedeutet er schrieb; يكتب yaktubu bedeutet er schreibt. Die Formen ändern sich mit Person und Zeit.", ""]], [["Islamische Begriffe", "علم ʿilm Wissen; عبادة ʿibāda Anbetung; صلاة ṣalāh Gebet.", ""], ["Wortwurzeln", "Viele Wörter teilen eine Konsonantenwurzel. علم und تعليم gehören beispielsweise zur Wurzel ع ل م.", ""], ["Lesepraxis", "Lies kurze Wörter im Quran-Leser mit arabischem Text und Umschrift und überprüfe die Aussprache anhand der Rezitation.", ""]]]};
+
+courses.push({id:"arabic",name:"Arabisch – Grundlagen",desc:"Schrift, Aussprache, Grammatik und Wortschatz.",lessons:["Alphabet und Schrift","Kurzvokale und Zeichen","Aussprache und lange Vokale","Nomen und Artikel","Pronomen und Sätze","Islamischer Wortschatz"].map(x=>[x,"Arabisch-Unterricht mit praktischen Übungen."])});
+Object.entries(fullUnits6).forEach(([c,lessons])=>lessons.forEach((u,i)=>{
+ lessonDetails[c+"-"+i]={intro:"Grundlagen und Lernziele: "+u.map(x=>x[0]).join(", ")+".",sections:[["Studienhinweis","Die Unterrichtseinheiten unten enthalten didaktische Erklärungen und, wo vorhanden, Belege zum Nachlesen. Keine editionsgeprüften Gelehrtenzitate."]]};
+}));
+const oldLesson6=openLesson;
+openLesson=function(c,i){
+ oldLesson6(c,i);
+ const u=fullUnits6[c]?.[i];if(!u)return;
+ const root=document.getElementById("lessonContent"),panel=document.createElement("div");panel.className="card";
+ const key="islamAcademyExtraUnits";let done;try{done=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){done=[]}
+ panel.innerHTML="<h2>Unterrichtseinheiten</h2><p id='extraCount'></p>";
+ u.forEach((e,j)=>{
+ const id=c+"-"+i+"-"+j,box=document.createElement("details");box.style.cssText="padding:14px;border-bottom:1px solid #526348";
+ const h=e[2].match(/^(Bukhari|Muslim) (.+)$/);
+ const url=h?"https://sunnah.com/"+h[1].toLowerCase()+":"+h[2]:"https://quran.com/"+e[2].replace(":","/");
+ box.innerHTML=`<summary style="cursor:pointer;color:var(--gold)">${i+1}.${j+1} ${esc(e[0])}</summary><p>${esc(e[1])}</p>${e[2]?`<p><a target="_blank" rel="noopener" href="${url}">${esc(e[2])} – Nachlesen</a></p>`:""}${c==="quran"&&e[2]==="16:36"?'<p><a target="_blank" rel="noopener" href="https://quran.com/an-nahl/36/tafsirs/en-tafisr-ibn-kathir">Ibn Kathir – Kommentar lesen</a></p>':""}<p><strong>Übung:</strong> Erkläre ${esc(e[0])} in eigenen Worten${c==="arabic"?" und wiederhole die Beispiele laut":""}.</p><label><input type="checkbox" ${done.includes(id)?"checked":""}> Einheit gelernt</label>`;
+ box.querySelector("input").onchange=ev=>{done=done.filter(x=>x!==id);if(ev.target.checked)done.push(id);localStorage.setItem(key,JSON.stringify(done));count();};
+ panel.append(box);
+ });
+ function count(){panel.querySelector("#extraCount").textContent=done.filter(x=>x.startsWith(c+"-"+i+"-")).length+" / "+u.length+" Einheiten gelernt";}
+ count();root.append(panel);
+};
+
+
+const hrKey="islamAcademyHadithReader";
+let hrData=[],hrCollection="",hrIndex=0,hrToken=0;
+function hrState(){try{return JSON.parse(localStorage.getItem(hrKey))||{saved:{},notes:{},read:{},last:null};}catch(e){return {saved:{},notes:{},read:{},last:null};}}
+function hrSave(t){localStorage.setItem(hrKey,JSON.stringify(t));}
+async function hrLoad(){
+ const book=document.getElementById("hrBook").value,token=++hrToken,status=document.getElementById("hrStatus");
+ if(!["bukhari","muslim"].includes(book))return;
+ status.textContent="Sammlung wird geladen …";document.getElementById("hrResults").replaceChildren();
+ hrData=[];hrCollection="";
+ try{
+ let d;
+ for(const suffix of [".min.json",".json"]){
+ try{const r=await fetch("https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-"+book+suffix);if(!r.ok)throw Error();d=await r.json();if(!Array.isArray(d.hadiths))throw Error();break;}catch(e){d=null;}
+ }
+ if(token!==hrToken)return;
+ if(!d)throw Error();
+ const ranges=d.metadata?.section_details||{},names=d.metadata?.sections||{};
+ hrData=d.hadiths.filter(h=>typeof h.text==="string"&&h.text.trim()).map(h=>({...h,section:Object.keys(ranges).find(k=>Number(h.hadithnumber)>=Number(ranges[k].hadithnumber_first)&&Number(h.hadithnumber)<=Number(ranges[k].hadithnumber_last))||""}));
+ hrCollection=book;
+ const sel=document.getElementById("hrSection");sel.replaceChildren(new Option("Alle",""));
+ Object.entries(names).forEach(([k,n])=>{if(hrData.some(h=>h.section===k))sel.add(new Option(k+" – "+n,k));});
+ document.getElementById("hrQuery").value="";hrReset();
+ }catch(e){if(token===hrToken)status.textContent="Laden fehlgeschlagen. Internetverbindung prüfen oder die externen Sammlungslinks verwenden.";}
+}
+function hrFiltered(){
+ const q=document.getElementById("hrQuery").value.trim(),sec=document.getElementById("hrSection").value,t=hrState();
+ const norm=x=>String(x).replace(/[\u064B-\u065F\u0670]/g,"").replace(/[أإآ]/g,"ا");
+ return hrData.filter(h=>(!sec||h.section===sec)&&(!q||(/^\d+$/.test(q)?String(h.hadithnumber)===q||String(h.arabicnumber)===q:norm(h.text).includes(norm(q))))&&(!document.getElementById("hrOnlySaved").checked||t.saved[hrCollection+":"+h.hadithnumber]));
+}
+function hrReset(){hrIndex=0;hrRender();}
+function hrMove(delta){hrIndex+=delta;hrRender();document.getElementById("hrResults").scrollIntoView({block:"start"});}
+function hrRender(){
+ const rows=hrFiltered(),root=document.getElementById("hrResults"),t=hrState();
+ hrIndex=Math.max(0,Math.min(hrIndex,Math.ceil(rows.length/20)-1));root.replaceChildren();
+ document.getElementById("hrStatus").textContent=hrData.length+" geladene nichtleere Einträge · "+rows.length+" Treffer · "+hrData.filter(h=>t.read[hrCollection+":"+h.hadithnumber]).length+" gelesen";
+ document.getElementById("hrPage").textContent=" "+(rows.length?hrIndex+1:0)+" / "+Math.ceil(rows.length/20)+" ";
+ rows.slice(hrIndex*20,hrIndex*20+20).forEach(h=>{
+ const key=hrCollection+":"+h.hadithnumber,card=document.createElement("div");card.className="card";
+ card.innerHTML=`<h3>${hrCollection==="bukhari"?"Sahih al-Bukhari":"Sahih Muslim"} · API-Nr. ${esc(h.hadithnumber)}</h3><p class="small">Arabische Referenz: ${esc(h.arabicnumber??"–")}</p><p dir="rtl" lang="ar" style="font-size:25px;line-height:2;text-align:right">${esc(h.text)}</p><p><a target="_blank" rel="noopener" href="https://fawazahmed0.github.io/hadiths/data.html?edition=eng-${hrCollection}&type=single&num=${encodeURIComponent(h.hadithnumber)}">Englische Ausgabe extern lesen</a></p><button class="action hrFav"></button><button class="action hrRead"></button><textarea class="search" rows="2" placeholder="Meine Notiz"></textarea>`;
+ const fav=card.querySelector(".hrFav"),read=card.querySelector(".hrRead"),note=card.querySelector("textarea");
+ function labels(){const x=hrState();fav.textContent=x.saved[key]?"★ Gespeichert":"☆ Lesezeichen";read.textContent=x.read[key]?"✓ Gelesen":"Als gelesen markieren";}
+ labels();note.value=t.notes[key]||"";
+ fav.onclick=()=>{const x=hrState();x.saved[key]=!x.saved[key];hrSave(x);labels();if(document.getElementById("hrOnlySaved").checked)hrRender();};
+ read.onclick=()=>{const x=hrState();x.read[key]=!x.read[key];x.last={book:hrCollection,num:h.hadithnumber};hrSave(x);hrRender();};
+ note.oninput=()=>{const x=hrState();x.notes[key]=note.value;hrSave(x);};
+ root.append(card);
+ });
+}
+async function hrResume(){const last=hrState().last;if(!last)return;document.getElementById("hrBook").value=last.book;await hrLoad();if(hrCollection!==last.book)return;document.getElementById("hrOnlySaved").checked=false;document.getElementById("hrQuery").value=String(last.num);hrReset();}
+
+</script>
+<script>if("serviceWorker" in navigator && location.protocol === "https:"){navigator.serviceWorker.register("./sw.js").catch(console.warn);}</script></body>
+</html>
