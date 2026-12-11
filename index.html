@@ -99,62 +99,27 @@ button{font-family:inherit}
 .backbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:5px 0 9px}.backbar button:disabled{opacity:.35;cursor:default} textarea{resize:vertical;font:inherit}.tile{box-shadow:0 4px 16px #0002}.lesson-section{max-width:900px}.backbar{border-bottom:1px solid var(--border)}.dashboard-hero{box-shadow:0 8px 25px #0003}
 :root{--bg:#f1f6f2;--sidebar:#e4efe7;--panel:#fff;--panel2:#edf5ef;--gold:#286448;--text:#203b2d;--muted:#526c5d;--border:#d0e0d5;--green:#36785b;--green2:#286448}
 body{font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif}header{background:#fff;border-bottom:1px solid var(--border)}header h1{letter-spacing:-.7px}aside{padding:20px 14px}nav button:hover,nav button.active{background:#cce3d3;color:#204d37} .card,.tile,.course{border-radius:16px;box-shadow:0 4px 18px #204d3709}.dashboard-hero{background:linear-gradient(120deg,#dcece1,#f0f7ed);border:1px solid #c6ddcc;box-shadow:none}.dashboard-hero p{color:#476653}.tile{background:white}.tag{background:#dcece1;color:#286448}.action,.lesson-button,.quran-play-button{background:#36785b;color:white;border:1px solid #36785b;border-radius:10px}.search,.quran-select,.quran-audio-select,input,textarea,select{background:#fff!important;color:#203b2d!important;border-color:#c4d8ca!important}.arabic,.quran-arabic{color:#204d37}.quran-translit{color:#476653}.progress{background:#dcece1}.progress div{background:#529b73}.done{color:#286448}.verse{border-left-color:#b69a60}.backbar{background:var(--bg)}a{color:#286448}button{touch-action:manipulation} @media(max-width:700px){nav button{font-size:13px;padding:10px}main{padding:15px}.dashboard-hero{padding:20px}.card{padding:16px}}
+
+.top72{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;padding:12px 20px}.top72 h1{flex:1;font-size:23px}.top72 button,.drawerhead72 button{background:#e4efe7;color:#24563e;border:0;border-radius:10px;padding:10px 14px;font-size:20px;cursor:pointer}.top72 .account72{font-size:14px}.app{display:block;min-height:80vh}main{max-width:1000px;margin:auto;padding:24px}.backbar{top:65px}.backbar:has(button:disabled){display:none}#drawer72{position:fixed;inset:0 auto 0 0;width:min(310px,86vw);z-index:101;overflow:auto;background:#fff;box-shadow:8px 0 35px #203b2d26;padding:18px;border:0}#drawer72[hidden],#shade72[hidden]{display:none!important}#shade72{position:fixed;inset:0;background:#183c2b66;z-index:100}.drawerhead72{display:flex;align-items:center;justify-content:space-between;color:#24563e;margin-bottom:16px}#drawer72 nav{display:block}#drawer72 nav button{display:block;width:100%;padding:12px;margin:3px 0}.navlabel72{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#526c5d;padding:16px 12px 5px}.welcome72 h2{font-size:clamp(25px,5vw,36px);margin:8px 0 18px}.ayah72{text-align:center;padding:24px}.ayah72 #dailyArabic{font-family:"Amiri","Traditional Arabic",serif;font-size:clamp(27px,5vw,37px);line-height:2;color:#24563e;margin:12px 0}.ayah72 #dailyGerman{font-size:17px;font-style:italic}.ayah72 a{color:#80652f}.ayah72 .small{margin:8px 0 0}.dashboard-hero{margin:16px 0}.dashboard-hero h2{margin-top:0}@media(max-width:700px){main{padding:16px}.top72{padding:10px 12px}.top72 h1{font-size:20px}.ayah72{padding:18px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#f1f6f2"></head>
 <body>
-<header>
- <h1>Islam Academy</h1>
- <p>Eine systematische Reise durch die islamischen Wissenschaften</p>
-</header>
+<header class="top72"><button id="menu72" aria-label="Menü öffnen" aria-controls="drawer72" aria-expanded="false">☰</button><h1>Islam Academy</h1><button class="account72" onclick="showPage('cloud')" aria-label="Konto">Konto</button></header>
 
 <div class="app">
-<aside>
-<nav id="navigation">
- <button class="active" data-page="home" onclick="showPage('home',this)">⌂ Dashboard</button>
- <button data-page="academy" onclick="showPage('academy',this)">✦ Lernakademie</button>
-<button data-page="quran" onclick="showPage('quran',this)">۞ Quranwissenschaften</button>
-<button data-page="quranReader" onclick="showPage('quranReader',this)">📖 Quran lesen</button> <button data-page="hadith" onclick="showPage('hadith',this)">▤ Hadith-Bibliothek</button>
- <button data-page="quiz" onclick="showPage('quiz',this)">✓ Wissenstest</button>
- <button data-page="sources" onclick="showPage('sources',this)">▧ Quellen</button>
-<button data-page="tools" onclick="showPage('tools',this)">✦ Mein Lernstudio</button><button data-page="dictionary" onclick="showPage('dictionary',this)">ع Fachwörterbuch</button><button data-page="hadithReader" onclick="showPage('hadithReader',this)">Hadith-Sammlungen</button><button data-page="cloud" onclick="showPage('cloud',this)">☁ Konto & Synchronisierung</button></nav>
+<div id="shade72" hidden></div><aside id="drawer72" hidden aria-label="Hauptmenü"><div class="drawerhead72"><strong>Islam Academy</strong><button id="close72" aria-label="Menü schließen">×</button></div>
+<nav id="navigation"><div class="navlabel72">Übersicht</div><button class="active" data-page="home" onclick="showPage('home',this)">⌂ Dashboard</button><div class="navlabel72">Wissen</div><button data-page="academy" onclick="showPage('academy',this)">✦ Lernakademie</button><button data-page="quranReader" onclick="showPage('quranReader',this)">📖 Quran lesen</button><button data-page="quran" onclick="showPage('quran',this)">۞ Quranwissenschaften</button><button data-page="hadithReader" onclick="showPage('hadithReader',this)">Hadith-Sammlungen</button><button data-page="hadith" onclick="showPage('hadith',this)">▤ Hadith-Bibliothek</button><button data-page="dictionary" onclick="showPage('dictionary',this)">ع Fachwörterbuch</button><button data-page="sources" onclick="showPage('sources',this)">▧ Quellen</button><div class="navlabel72">Mein Bereich</div><button data-page="quiz" onclick="showPage('quiz',this)">✓ Wissenstest</button><button data-page="tools" onclick="showPage('tools',this)">✦ Mein Lernstudio</button><button data-page="cloud" onclick="showPage('cloud',this)">☁ Konto & Synchronisierung</button></nav>
 </aside>
 
 <main><div class="backbar"><button id="academyBack" class="action" onclick="academyBack()">← Zurück</button></div>
-<section id="cloud" class="page"><h2>Konto & Synchronisierung</h2><div class="card"><p>Die Anmeldung ist freiwillig. Deine Daten bleiben zunächst lokal. Verwende auf beiden Geräten dieselbe E-Mail-Adresse.</p><div id="cloudLogin"><input id="cloudEmail" class="search" type="email" placeholder="E-Mail-Adresse" autocomplete="email"><input id="cloudPassword" class="search" type="password" placeholder="Passwort (mindestens 8 Zeichen)" autocomplete="current-password"><button class="action" onclick="cloudAuth(false)">Anmelden</button><button class="action" onclick="cloudAuth(true)">Registrieren</button></div><div id="cloudActions" hidden><p id="cloudAccount"></p><button class="action" onclick="cloudTransfer(true)">Lernstand hochladen</button><button class="action" onclick="cloudTransfer(false)">Lernstand herunterladen</button><button class="action" onclick="cloudLogout()">Abmelden</button><p class="small">Automatische Synchronisierung bei Anmeldung, Änderungen und erneuter Verbindung. Bei unterschiedlichen Änderungen wird angehalten; sichere beide Lernstände, bevor du manuell eine Richtung auswählst.</p></div><p class="small" id="autoStatus" role="status">Cloud wird geprüft …</p><p id="cloudStatus" role="status" aria-live="polite"></p></div></section><section id="home" class="page active">
- <div class="card"><h3>Mein Lernstudio</h3><p id="newStats"></p><button class="action" onclick="showPage('tools')">Bibliothek · Notizen · Prüfungen →</button></div><div class="dashboard-hero">
-  <span class="tag">DEIN WISSENSWEG · VERSION 7.1</span>
-  <h2>Willkommen in der Islam Academy</h2>
-  <p>Erarbeite dir Schritt für Schritt fundiertes Wissen über den Islam. Lerne die Glaubensgrundlagen, beschäftige dich mit dem Quran und der Sunnah und vertiefe dein Verständnis der islamischen Wissenschaften.</p>
-  <button class="action" onclick="showPage('academy')">Mit dem Lernen beginnen →</button>
- </div>
- <div class="grid">
-  <div class="tile"><h3>☾ Aqida</h3><p>Die Glaubensgrundlagen, Tawhid, Iman und die Namen und Eigenschaften Allahs.</p></div>
-  <div class="tile"><h3>۞ Quran</h3><p>Offenbarung, Aufbau, Quranwissenschaften und Tafsir.</p></div>
-  <div class="tile"><h3>▤ Hadith</h3><p>Die Sunnah und die Grundlagen der Überlieferungswissenschaft.</p></div>
-  <div class="tile"><h3>⚖ Fiqh</h3><p>Reinheit, Gebet, Fasten und islamische Rechtslehre.</p></div>
-  <div class="tile"><h3>⌛ Sira</h3><p>Das Leben des Propheten Muhammad ﷺ und die frühe islamische Geschichte.</p></div>
-  <div class="tile"><h3>✧ Theologie</h3><p>Vertiefende Glaubensfragen und theologische Grundbegriffe.</p></div>
- </div>
- <div class="columns" style="margin-top:16px">
-  <div class="card">
+<section id="cloud" class="page"><h2>Konto & Synchronisierung</h2><div class="card"><p>Die Anmeldung ist freiwillig. Deine Daten bleiben zunächst lokal. Verwende auf beiden Geräten dieselbe E-Mail-Adresse.</p><div id="cloudLogin"><input id="cloudEmail" class="search" type="email" placeholder="E-Mail-Adresse" autocomplete="email"><input id="cloudPassword" class="search" type="password" placeholder="Passwort (mindestens 8 Zeichen)" autocomplete="current-password"><button class="action" onclick="cloudAuth(false)">Anmelden</button><button class="action" onclick="cloudAuth(true)">Registrieren</button></div><div id="cloudActions" hidden><p id="cloudAccount"></p><button class="action" onclick="cloudTransfer(true)">Lernstand hochladen</button><button class="action" onclick="cloudTransfer(false)">Lernstand herunterladen</button><button class="action" onclick="cloudLogout()">Abmelden</button><p class="small">Automatische Synchronisierung bei Anmeldung, Änderungen und erneuter Verbindung. Bei unterschiedlichen Änderungen wird angehalten; sichere beide Lernstände, bevor du manuell eine Richtung auswählst.</p></div><p class="small" id="autoStatus" role="status">Cloud wird geprüft …</p><p id="cloudStatus" role="status" aria-live="polite"></p></div></section><section id="home" class="page active"><div class="welcome72"><span class="small">Willkommen zurück · Version 7.2</span><h2>Assalamu Alaikum</h2></div><article class="card ayah72"><span class="small">AYAT DES TAGES</span><div id="dailyArabic" lang="ar" dir="rtl"></div><p id="dailyGerman"></p><a id="dailyRef" target="_blank" rel="noopener"></a><p class="small">Eigene sinngemäße deutsche Wiedergabe</p></article><div class="dashboard-hero"><h2>Dein Lernweg</h2><p>Setze dein Studium in deinem Tempo fort.</p><button class="action" onclick="continue72()">Weiterlernen →</button></div><div class="card">
    <h3>Dein Lernfortschritt</h3>
    <div class="progress-meta"><span id="progressText">0 Lektionen abgeschlossen</span><strong id="progressPercent">0 %</strong></div>
    <div class="progress"><div id="progressBar"></div></div>
    <p class="small" id="progressHint">Beginne mit deiner ersten Lektion. Dein Fortschritt wird auf diesem Gerät gespeichert.</p>
-   <button class="action" onclick="openLesson('aqida',0)">Erste Lektion öffnen</button>
+   
   </div>
-  <div class="card">
-   <h3>Unsere Lernprinzipien</h3>
-   <p>Die Plattform folgt einer sunnitischen Perspektive und berücksichtigt die atharitische Tradition. Im Fiqh liegt der Schwerpunkt auf der hanbalitischen Rechtsschule.</p>
-   <p class="small">Unterschiede innerhalb des sunnitischen Spektrums werden sachlich kenntlich gemacht.</p>
-  </div>
- </div>
- <div class="card">
-  <h3>Quellenprinzip</h3>
-  <p>Quranverse werden mit ihrer Bedeutungsübersetzung und – wo geprüft – mit einer sinngemäßen Wiedergabe des Tafsir Ibn Kathir behandelt. Hadithe werden ausschließlich aus Sahih al-Bukhari und Sahih Muslim entnommen.</p>
-  <p class="small">Die Plattform ersetzt kein Studium bei qualifizierten Lehrern. Bei strittigen und komplexen Fragen werden unterschiedliche sunnitische Positionen kenntlich gemacht.</p>
- </div>
-</section>
+  <span id="newStats" hidden></span></section>
 
 
 <section id="tools" class="page">
@@ -1479,5 +1444,8 @@ async function autoSync(){if(busy)return;if(!navigator.onLine){autoStatus('Offli
 setInterval(autoSync,12000);window.addEventListener('online',autoSync);window.addEventListener('focus',autoSync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoSync();});setTimeout(autoSync,1500);
 
 })();
+</script><script>
+(()=>{const drawer=document.getElementById('drawer72'),shade=document.getElementById('shade72'),menu=document.getElementById('menu72'),close=document.getElementById('close72');function toggle(open){drawer.hidden=!open;shade.hidden=!open;menu.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':'';if(open)close.focus();else menu.focus();}menu.onclick=()=>toggle(drawer.hidden);close.onclick=()=>toggle(false);shade.onclick=()=>toggle(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden)toggle(false)});drawer.addEventListener('click',e=>{if(e.target.closest('nav button'))toggle(false)});
+const verses=[['94:5','Ash-Sharh','فَإِنَّ مَعَ الْعُسْرِ يُسْرًا','Gewiss, mit der Erschwernis ist Erleichterung.'],['20:114','Ta-Ha','وَقُل رَّبِّ زِدْنِي عِلْمًا','Und sage: Mein Herr, mehre mein Wissen.'],['2:152','Al-Baqara','فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ','Gedenkt Meiner, so gedenke Ich eurer. Seid Mir dankbar und nicht undankbar.'],['112:1','Al-Ikhlas','قُلْ هُوَ اللَّهُ أَحَدٌ','Sag: Er ist Allah, Einer.'],['94:6','Ash-Sharh','إِنَّ مَعَ الْعُسْرِ يُسْرًا','Gewiss, mit der Erschwernis ist Erleichterung.'],['2:153','Al-Baqara','يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ','O ihr, die ihr glaubt, sucht Hilfe in Geduld und Gebet. Gewiss, Allah ist mit den Geduldigen.'],['55:13','Ar-Rahman','فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ','Welche der Wohltaten eures Herrn wollt ihr beide leugnen?']];function daily(){const d=new Date(),n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000),v=verses[n%verses.length];document.getElementById('dailyArabic').textContent=v[2];document.getElementById('dailyGerman').textContent=v[3];const a=document.getElementById('dailyRef');a.textContent='Sure '+v[1]+' · '+v[0]+(v[0]==='20:114'?' (Versauszug)':'');a.href='https://quran.com/'+v[0].replace(':','/');}daily();setInterval(daily,60000);document.addEventListener('visibilitychange',daily);window.continue72=()=>{const done=completed();for(const c of courses){for(let i=0;i<c.lessons.length;i++){if(!done.includes(c.id+'-'+i)){openLesson(c.id,i);return;}}}showPage('academy');};})();
 </script></body>
 </html>
