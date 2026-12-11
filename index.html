@@ -113,11 +113,11 @@ button{font-family:inherit}
 <button data-page="quranReader" onclick="showPage('quranReader',this)">📖 Quran lesen</button> <button data-page="hadith" onclick="showPage('hadith',this)">▤ Hadith-Bibliothek</button>
  <button data-page="quiz" onclick="showPage('quiz',this)">✓ Wissenstest</button>
  <button data-page="sources" onclick="showPage('sources',this)">▧ Quellen</button>
-<button data-page="tools" onclick="showPage('tools',this)">✦ Mein Lernstudio</button><button data-page="dictionary" onclick="showPage('dictionary',this)">ع Fachwörterbuch</button><button data-page="hadithReader" onclick="showPage('hadithReader',this)">Hadith-Sammlungen</button></nav>
+<button data-page="tools" onclick="showPage('tools',this)">✦ Mein Lernstudio</button><button data-page="dictionary" onclick="showPage('dictionary',this)">ع Fachwörterbuch</button><button data-page="hadithReader" onclick="showPage('hadithReader',this)">Hadith-Sammlungen</button><button data-page="cloud" onclick="showPage('cloud',this)">☁ Konto & Synchronisierung</button></nav>
 </aside>
 
 <main><div class="backbar"><button id="academyBack" class="action" onclick="academyBack()">← Zurück</button></div>
-<section id="home" class="page active">
+<section id="cloud" class="page"><h2>Konto & Synchronisierung</h2><div class="card"><p>Die Anmeldung ist freiwillig. Deine Daten bleiben zunächst lokal. Verwende auf beiden Geräten dieselbe E-Mail-Adresse.</p><div id="cloudLogin"><input id="cloudEmail" class="search" type="email" placeholder="E-Mail-Adresse" autocomplete="email"><input id="cloudPassword" class="search" type="password" placeholder="Passwort (mindestens 8 Zeichen)" autocomplete="current-password"><button class="action" onclick="cloudAuth(false)">Anmelden</button><button class="action" onclick="cloudAuth(true)">Registrieren</button></div><div id="cloudActions" hidden><p id="cloudAccount"></p><button class="action" onclick="cloudTransfer(true)">Lernstand hochladen</button><button class="action" onclick="cloudTransfer(false)">Lernstand herunterladen</button><button class="action" onclick="cloudLogout()">Abmelden</button><p class="small">Manuelle Synchronisierung: Vor dem Gerätewechsel hochladen, danach auf dem anderen Gerät herunterladen. Ein Download ersetzt den lokalen Lernstand; ein Upload ersetzt den Cloud-Lernstand. Nicht gleichzeitig auf beiden Geräten bearbeiten.</p></div><p id="cloudStatus" role="status" aria-live="polite"></p></div></section><section id="home" class="page active">
  <div class="card"><h3>Mein Lernstudio</h3><p id="newStats"></p><button class="action" onclick="showPage('tools')">Bibliothek · Notizen · Prüfungen →</button></div><div class="dashboard-hero">
   <span class="tag">DEIN WISSENSWEG</span>
   <h2>Willkommen in der Islam Academy</h2>
@@ -1454,5 +1454,19 @@ function hrRender(){
 async function hrResume(){const last=hrState().last;if(!last)return;document.getElementById("hrBook").value=last.book;await hrLoad();if(hrCollection!==last.book)return;document.getElementById("hrOnlySaved").checked=false;document.getElementById("hrQuery").value=String(last.num);hrReset();}
 
 </script>
-<script>if("serviceWorker" in navigator && location.protocol === "https:"){navigator.serviceWorker.register("./sw.js").catch(console.warn);}</script></body>
+<script>if("serviceWorker" in navigator && location.protocol === "https:"){navigator.serviceWorker.register("./sw.js").catch(console.warn);}</script><script>
+(()=>{
+const keys=['islamAcademyDone','islamAcademyExtraUnits','islamAcademyFiqhUnits','islamAcademyHadithReader','islamAcademyQuranProgress','islamAcademyToolsV2'];
+const url='https://rvbeivzwncmzkjqkxpgc.supabase.co', key='sb_publishable_MTzhkskjPY_XZrOBd9DDdQ_-eh4iFK-';
+let client,session,busy=false;
+const el=id=>document.getElementById(id), status=t=>el('cloudStatus').textContent=t;
+function display(){el('cloudLogin').hidden=!!session;el('cloudActions').hidden=!session;el('cloudAccount').textContent=session?.user?.email||'';}
+async function init(){if(client)return client; const lib=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');client=lib.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});client.auth.onAuthStateChange((_event,s)=>{session=s;display();});const r=await client.auth.getSession();if(r.error)throw r.error;session=r.data.session;display();return client;}
+async function run(fn){if(busy)return;busy=true;try{await init();await fn();}catch(e){status('Nicht erfolgreich: '+(e.message||'Verbindung fehlgeschlagen')+'. Lokale Daten bleiben erhalten.');}finally{busy=false;}}
+window.cloudAuth=register=>run(async()=>{const email=el('cloudEmail').value.trim(),password=el('cloudPassword').value;if(!email||password.length<8){status('Bitte E-Mail und mindestens 8 Zeichen Passwort eingeben.');return;}const r=register?await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await client.auth.signInWithPassword({email,password});el('cloudPassword').value='';if(r.error)throw r.error;session=r.data.session;display();status(session?'Angemeldet. Wähle Upload oder Download.':'Bitte bestätige deine E-Mail und melde dich danach an.');});
+window.cloudTransfer=upload=>run(async()=>{if(!session)throw Error('Bitte anmelden');const id=session.user.id;if(upload){if(!confirm('Cloud-Lernstand durch den lokalen Lernstand ersetzen?'))return;const data={};for(const k of keys){const v=localStorage.getItem(k);if(v!==null)data[k]=v;}const r=await client.from('learning_progress').upsert({user_id:id,data,updated_at:new Date().toISOString()});if(r.error)throw r.error;status('Lernstand hochgeladen.');}else{const r=await client.from('learning_progress').select('data').eq('user_id',id).maybeSingle();if(r.error)throw r.error;if(!r.data){status('Noch kein Cloud-Lernstand vorhanden.');return;}const d=r.data.data;if(!d||typeof d!=='object'||Array.isArray(d))throw Error('Ungültiger Lernstand');for(const k of keys){if(k in d){if(typeof d[k]!=='string')throw Error('Ungültiges Datenformat');JSON.parse(d[k]);}}if(!confirm('Lokalen Lernstand ersetzen? Exportiere vorher eine Sicherung im Lernstudio.'))return;const old=keys.map(k=>[k,localStorage.getItem(k)]);try{for(const k of keys){if(k in d)localStorage.setItem(k,d[k]);else localStorage.removeItem(k);}}catch(e){for(const [k,v] of old){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}throw e;}alert('Lernstand geladen. Die App wird neu geöffnet.');location.reload();}});
+window.cloudLogout=()=>run(async()=>{const r=await client.auth.signOut({scope:'local'});if(r.error)throw r.error;session=null;display();status('Abgemeldet. Lokale Lerndaten bleiben auf diesem Gerät.');});
+init().catch(()=>status('Cloud derzeit nicht erreichbar. Du kannst weiterhin lokal lernen.'));
+})();
+</script></body>
 </html>
